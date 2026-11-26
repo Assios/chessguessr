@@ -63,12 +63,10 @@ export const rowCodes = (rows: FormattedGuessRow[]) =>
       row.map((tile) => (tile ? tileCode(tile) : 'x')).join('')
     );
 
-// Single code points only: flag sequences such as 🇺🇦 render as two letters on
-// Windows. Yellow+blue is shared as yellow, the stronger signal.
 const SHARE_EMOJI: Record<TileCode, string> = {
   g: '\u{1F7E9}',
   y: '\u{1F7E8}',
-  d: '\u{1F7E8}',
+  d: '\u{1F1FA}\u{1F1E6}',
   b: '\u{1F7E6}',
   x: '⬜',
 };

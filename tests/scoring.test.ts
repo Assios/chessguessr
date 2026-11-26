@@ -52,19 +52,19 @@ test('promotions and checks must match exactly', () => {
   );
 });
 
-test('share text uses single code point emoji and the right link', () => {
+test('share text uses the tile emoji and the right link', () => {
   const rows: FormattedGuessRow[] = [
     scoreGuess(['Qf7', 'Rd6', 'Rxg6+', 'Kf8', 'Nc3'], solution),
+    scoreGuess(['Rh8+', 'Qf7', 'Rxg6+', 'Kf8', 'Rd6'], solution),
     scoreGuess(solution, solution),
     [null, null, null, null, null],
   ];
 
-  const daily = shareText({ id: 1, rows, turns: 2, solved: true, isDaily: true });
+  const daily = shareText({ id: 1, rows, turns: 3, solved: true, isDaily: true });
   assert.equal(
     daily,
-    'Chessguessr #1 2/5\n\n🟨🟨🟩🟩⬜\n🟩🟩🟩🟩🟩\n\nhttps://www.chessguessr.com'
+    'Chessguessr #1 3/5\n\n🟨🟨🟩🟩⬜\n🇺🇦🟩🟩🟩🇺🇦\n🟩🟩🟩🟩🟩\n\nhttps://www.chessguessr.com'
   );
-  assert.doesNotMatch(daily, /\u{1F1FA}/u);
 
   assert.match(
     shareText({ id: 7, rows, turns: 5, solved: false, isDaily: false }),
