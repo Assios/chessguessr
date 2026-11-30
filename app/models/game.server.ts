@@ -19189,6 +19189,24 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1983,
       "bRating": 1922,
       "id": 1623
+    },
+    {
+      "date": "2026-12-01",
+      "fen": "7r/pR1Q1p2/3p2k1/3Pq1p1/4P3/2r3pp/P4P1P/5RK1 w - - 0 27",
+      "solution": [
+        "Qxf7+",
+        "Kh6",
+        "Re7",
+        "gxf2+",
+        "Kh1"
+      ],
+      "gameUrl": "https://lichess.org/Pcv35Vdl/white#52",
+      "white": "Rumpel-VK",
+      "black": "Westerbeck",
+      "wTitle": "GM",
+      "wRating": 2600,
+      "bRating": 2417,
+      "id": 1624
     }
   ];
 }
