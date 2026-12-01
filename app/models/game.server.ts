@@ -19207,6 +19207,24 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 2600,
       "bRating": 2417,
       "id": 1624
+    },
+    {
+      "date": "2026-12-02",
+      "fen": "6k1/4qr2/p3B1p1/1pbPQ2p/8/5r2/PP4PP/2R4K w - - 0 30",
+      "solution": [
+        "gxf3",
+        "Kh7",
+        "Rxc5",
+        "Qxc5",
+        "Bxf7"
+      ],
+      "gameUrl": "https://lichess.org/uDvoXh8Q/white#58",
+      "white": "ChessLogy",
+      "black": "Juan202002",
+      "wTitle": "CM",
+      "wRating": 2174,
+      "bRating": 2282,
+      "id": 1625
     }
   ];
 }
