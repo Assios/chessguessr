@@ -19279,19 +19279,19 @@ export async function getGames(): Promise<Array<GameType>> {
     },
     {
       "date": "2026-12-06",
-      "fen": "6k1/2q2ppp/1pn1p2n/3pP2N/2bP2P1/4QN1P/rr3PB1/2R1R1K1 w - - 16 26",
+      "fen": "8/6pk/1PQ3np/p5n1/P1PP4/1N5P/4rrP1/R5K1 b - - 2 28",
       "solution": [
-        "Qg5",
-        "f6",
-        "exf6",
-        "Rxf2",
-        "Nf4"
+        "Nf4",
+        "b7",
+        "Rxg2+",
+        "Qxg2",
+        "Rxg2+"
       ],
-      "gameUrl": "https://lichess.org/8r3aWidO/white#50",
-      "white": "AdrianAyalaAranibar",
-      "black": "guorunbiao",
-      "wRating": 2060,
-      "bRating": 2068,
+      "gameUrl": "https://lichess.org/aBRJGzFS/black#55",
+      "white": "Ariesdi",
+      "black": "RobRobert",
+      "wRating": 1877,
+      "bRating": 2001,
       "id": 1629
     }
   ];
