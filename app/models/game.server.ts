@@ -19260,5 +19260,39 @@ export async function getGames(): Promise<Array<GameType>> {
       "bRating": 1701,
       "id": 1627
     },
+    {
+      "date": "2026-12-05",
+      "fen": "r6r/1p1bqpkp/p1n2Np1/4p1Q1/4N3/3B4/PP4PP/4R2K w - - 3 25",
+      "solution": [
+        "Nh5+",
+        "Kf8",
+        "Qh6+",
+        "Ke8",
+        "Nhf6+"
+      ],
+      "gameUrl": "https://lichess.org/N8Eyofvs/white#48",
+      "white": "Chess2500R",
+      "black": "tonistark08",
+      "wRating": 2397,
+      "bRating": 2373,
+      "id": 1628
+    },
+    {
+      "date": "2026-12-06",
+      "fen": "6k1/2q2ppp/1pn1p2n/3pP2N/2bP2P1/4QN1P/rr3PB1/2R1R1K1 w - - 16 26",
+      "solution": [
+        "Qg5",
+        "f6",
+        "exf6",
+        "Rxf2",
+        "Nf4"
+      ],
+      "gameUrl": "https://lichess.org/8r3aWidO/white#50",
+      "white": "AdrianAyalaAranibar",
+      "black": "guorunbiao",
+      "wRating": 2060,
+      "bRating": 2068,
+      "id": 1629
+    }
   ];
 }
