@@ -123,8 +123,7 @@ export const ImportDialog = ({
         </p>
       )}
       <p className="mt-3 text-sm opacity-70">
-        Your progress stays on this device too. Not now? You can add it later
-        from your profile.
+        Your progress stays on this device too.
       </p>
       <button
         type="button"
