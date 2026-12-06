@@ -20,8 +20,14 @@ contracts.
 - `chessground` 8 for the board, `chess.js` 0.12 for move legality/SAN.
   `chess.js` is declared as `any` in `app/declarations.d.ts`; the minimal types
   used are in `app/utils/types.ts`.
-- Firebase Firestore (client SDK) only for aggregate per-puzzle stats
-  (`stats/{puzzleId}`: `solved`, `failed`, `turns`).
+- Firestore (project `chessguessr-7eb3c`), reached only from the server through
+  a small REST client (`app/server/firestore.server.ts`) and the
+  `chessguessr-server` service account. The browser has no Firebase SDK, and
+  the Firestore rules deny all client access. Collections: `stats/{puzzleId}`
+  (`solved`, `failed`, `turns`), `players/{uid}` and `identities/{provider}:{id}`.
+- Optional accounts: Lichess OAuth (PKCE, no app registration) and Google
+  (enabled only when `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` are set), with a
+  signed cookie session (`app/server/session.server.ts`).
 - Plausible analytics via a proxy (`chessguessr-proxy.vercel.app`).
 - Hosted on Vercel (`serverBuildTarget: "vercel"`, `server.js`).
 
@@ -71,6 +77,18 @@ files in `app/styles/` instead. `api/` is Remix build output and ignored, except
   tile size, phone/landscape/desktop arrangement) is CSS in `app/styles/ui.css`,
   driven by `--board`/`--tile-*` variables, not JS. `ChessgroundBoard.tsx`
   wraps chessground, including the custom promotion picker, and fills its parent.
+- `app/server/`: Firestore client, sessions, OAuth, and the account data
+  (`players.server.ts`). `results.ts` holds the pure server rules (re-scoring a
+  submitted game, the streak rule, import sanitising), tested in
+  `tests/results.test.ts`.
+- `app/routes/auth/*`: sign-in, callback and sign-out. `app/routes/api/me`,
+  `result` (POST at game end: bumps the puzzle counters for the daily, saves
+  the result for signed-in players), `import`, `stats.$id` and `account`
+  (download and delete).
+- `app/components/Account.tsx`: sign-in dialog and buttons, and the import
+  prompt. `app/routes/profile.tsx`: stats, played games, linked sign-ins, sign
+  out, download and delete. Account state is fetched from `/api/me` after
+  mount, so pages stay cacheable.
 - `app/components/Dialog.tsx`: native `<dialog>` used by the result sheet
   (`Modal/Modal.tsx`) and the tutorial. Bottom sheet on phones.
 
@@ -107,6 +125,15 @@ migration, never a reset. Only the daily puzzle (`shouldUpdateStats`) writes
 `cg-stats`/`cg-state`; archive results only go into `cg-history` (with `a: 1`).
 `cg-stats` predates `cg-history` and must never be derived from it.
 
+Accounts mirror these keys on the server: `players/{uid}.stats` has the
+`cg-stats` shape and `players/{uid}.history` the `cg-history` entries (imported
+ones carry `i: 1`). A signed-in player is offered to import `cg-stats` (plus
+`cg-history`) until they accept once (`importedAt`), as long as the device has
+played more games than the account; closing the offer imports nothing, and it
+comes back on the next visit and on the profile page. Otherwise missing
+`cg-history` entries are merged silently.
+Signing out or deleting an account never touches localStorage.
+
 ## Known gotchas
 
 - `useLocalStorage` reads storage in the `useState` initializer, so the server
@@ -119,8 +146,10 @@ migration, never a reset. Only the daily puzzle (`shouldUpdateStats`) writes
 - In `lichess-dark`, daisyUI's `base-200`/`base-300` are darker than the
   page (`base-100`), so cards or bars on them disappear inside a dialog. For
   raised surfaces use `bg-base-content/5` or `/10`, which work in both themes.
-- Local development writes real stats: finishing the daily puzzle on localhost
-  increments the production Firestore counters. Test end states by seeding
+- Local development needs `FIREBASE_SERVICE_ACCOUNT` (base64 service-account
+  JSON) and `SESSION_SECRET` in `.env`; they are also set in Vercel. It talks
+  to production Firestore: finishing the daily puzzle on localhost increments
+  the real counters. Test end states by seeding
   `cg-state` in localStorage, or play archive puzzles (which never write stats).
 - `/api/og` isn't served in production (the Remix Vercel build owns every
   route), so `og:image` uses the static `/og-image.png` for now.

@@ -21,13 +21,41 @@ import chessgroundOverrides from "./styles/chessground.overrides.css";
 import tileAnimations from "./styles/tile-animations.css";
 import ui from "./styles/ui.css";
 import { Navbar } from "./components/Navbar/Navbar";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { Footer } from "./components/Footer";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import Plausible from "plausible-tracker";
 import { CatchBoundaryComponent } from "@remix-run/react/routeModules";
-import { OutletContextType } from "./utils/types";
+import type { OutletContextType, PlayerStats } from "./utils/types";
+import { ImportDialog, SignInDialog } from "./components/Account";
+import { fetchAccount, importProgress } from "./utils/account";
+import type { Account, AccountState } from "./utils/account";
+import { mergeHistory, readHistory } from "./utils/history";
+
+const missingHistory = (account: Account) =>
+  Object.fromEntries(
+    Object.entries(readHistory()).filter(([date]) => !account.history[date])
+  );
+
+// What this device can still add to the account: its counters (taken once,
+// and only while they cover more games than the account has) plus results.
+const findImportOffer = (account: Account | null) => {
+  if (!account || account.importedAt) return null;
+  const stats = readLocalStats();
+  if (!stats?.gamesPlayed || stats.gamesPlayed <= (account.stats?.gamesPlayed ?? 0)) {
+    return null;
+  }
+  return { stats, history: missingHistory(account) };
+};
+
+const readLocalStats = (): PlayerStats | null => {
+  try {
+    return JSON.parse(localStorage.getItem("cg-stats") || "null");
+  } catch {
+    return null;
+  }
+};
 
 export const CANONICAL_ORIGIN = "https://www.chessguessr.com";
 
@@ -215,6 +243,47 @@ export default function App() {
     }
   }, []);
 
+  const [accountState, setAccountState] = useState<AccountState>({
+    loaded: false,
+    account: null,
+    providers: ["lichess"],
+  });
+  const [showAccount, setShowAccount] = useState(false);
+  const [importDismissed, setImportDismissed] = useState(false);
+  const importOffer = useMemo(
+    () => findImportOffer(accountState.account),
+    [accountState.account]
+  );
+
+  const setAccount = useCallback((account: Account | null) => {
+    setAccountState((prev) => ({ ...prev, loaded: true, account }));
+    if (account) mergeHistory(account.history);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("signin") === "failed") {
+      toast.error("Sign-in didn't work. Please try again.", { duration: 4000 });
+      url.searchParams.delete("signin");
+      window.history.replaceState(window.history.state, "", url.pathname + url.search);
+    }
+
+    fetchAccount()
+      .then(({ account, providers }) => {
+        setAccountState({ loaded: true, account, providers });
+        if (!account) return;
+
+        mergeHistory(account.history);
+        const missing = missingHistory(account);
+        if (!findImportOffer(account) && Object.keys(missing).length > 0) {
+          importProgress({ history: missing })
+            .then((result) => setAccount(result.account))
+            .catch(() => {});
+        }
+      })
+      .catch(() => setAccountState((prev) => ({ ...prev, loaded: true })));
+  }, [setAccount]);
+
   const { trackPageview, trackEvent } = useMemo(
     () =>
       Plausible({
@@ -223,6 +292,9 @@ export default function App() {
       }),
     []
   );
+
+  const showImportDialog =
+    !!importOffer && !importDismissed && !showModal && !showTutorial && !showAccount;
 
   const context: OutletContextType = {
     showTutorial,
@@ -233,6 +305,11 @@ export default function App() {
     trackEvent,
     showNavbarStats,
     setShowNavbarStats,
+    accountState,
+    setAccount,
+    setShowAccount,
+    canImport: !!importOffer,
+    showImport: () => setImportDismissed(false),
   };
 
   // Client-side navigations (archive, /games/:id) don't remount the root,
@@ -254,13 +331,13 @@ export default function App() {
   useEffect(() => {
     const bmcWidget = document.getElementById("bmc-wbtn");
     if (bmcWidget) {
-      if (showModal || showTutorial) {
+      if (showModal || showTutorial || showAccount || showImportDialog) {
         bmcWidget.style.visibility = "hidden";
       } else {
         bmcWidget.style.removeProperty("visibility");
       }
     }
-  }, [showModal, showTutorial]);
+  }, [showModal, showTutorial, showAccount, showImportDialog]);
 
   return (
     <html data-theme="corporate" lang="en">
@@ -287,6 +364,28 @@ export default function App() {
             setShowTutorial={setShowTutorial}
             setShowModal={setShowModal}
             showNavbarStats={showNavbarStats}
+            setShowAccount={setShowAccount}
+            signedIn={!!accountState.account}
+          />
+          <SignInDialog
+            open={showAccount && !accountState.account}
+            onClose={() => setShowAccount(false)}
+            providers={accountState.providers}
+          />
+          <ImportDialog
+            open={showImportDialog}
+            stats={importOffer?.stats ?? null}
+            history={importOffer?.history ?? {}}
+            onImport={async () => {
+              if (!importOffer) return;
+              const result = await importProgress(importOffer);
+              setAccount(result.account);
+              toast.success("Your progress is now in your account.");
+              trackEvent("Import progress");
+            }}
+            onDismiss={() => {
+              if (showImportDialog) setImportDismissed(true);
+            }}
           />
 
           {wrongTheme && (

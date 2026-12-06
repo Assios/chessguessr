@@ -14,7 +14,7 @@ import {
   GameState,
   PlayerStats,
 } from "~/utils/types";
-import { incrementFailed, incrementSolved } from "../firebase/utils";
+import { reportResult } from "~/utils/account";
 import { scoreGuess } from "~/utils/scoring";
 import { historyEntry, recordResult } from "~/utils/history";
 import { useOutletContext } from "@remix-run/react";
@@ -119,7 +119,8 @@ const useChessguessr = (game: GameType, shouldUpdateStats: boolean) => {
     [null, null, null, null, null],
   ]);
 
-  const { trackEvent } = useOutletContext<OutletContextType>();
+  const { trackEvent, accountState, setAccount } =
+    useOutletContext<OutletContextType>();
 
   const [gameStatus, setGameStatus] = useState<GameStatus>(
     GameStatus.IN_PROGRESS
@@ -227,7 +228,6 @@ const useChessguessr = (game: GameType, shouldUpdateStats: boolean) => {
           };
         });
 
-        incrementFailed(game.id);
         trackEvent("Submit daily", { props: { result: "Failed" } });
       }
     }
@@ -263,7 +263,6 @@ const useChessguessr = (game: GameType, shouldUpdateStats: boolean) => {
           };
         });
 
-        incrementSolved(game.id, turn + 1);
         trackEvent("Submit daily", { props: { result: "Success" } });
       }
     } else {
@@ -275,6 +274,17 @@ const useChessguessr = (game: GameType, shouldUpdateStats: boolean) => {
         game.date,
         historyEntry(newGuesses, currentGameStatus, !shouldUpdateStats)
       );
+
+      if (shouldUpdateStats || accountState.account) {
+        const moves = newGuesses
+          .filter((row) => row[0])
+          .map((row) => row.map((tile) => String(tile?.move)));
+        reportResult({ id: game.id, moves, daily: shouldUpdateStats })
+          .then(({ account }) => {
+            if (account) setAccount(account);
+          })
+          .catch((error) => console.error(error));
+      }
     }
 
     if (shouldUpdateStats) {

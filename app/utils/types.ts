@@ -1,3 +1,5 @@
+import type { Account, AccountState } from './account';
+
 export type GameType = {
   date: string;
   fen: string;
@@ -72,6 +74,11 @@ export type OutletContextType = {
   ) => void;
   showNavbarStats: boolean;
   setShowNavbarStats: (show: boolean) => void;
+  accountState: AccountState;
+  setAccount: (account: Account | null) => void;
+  setShowAccount: (show: boolean) => void;
+  canImport: boolean;
+  showImport: () => void;
 };
 
 // Chess.js 0.12.1 minimal types

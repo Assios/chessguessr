@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "players",
+      "fieldPath": "history",
+      "indexes": []
+    }
+  ]
+}

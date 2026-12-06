@@ -18,7 +18,7 @@ Like Wordle, or Chessle, you are given hints after each guess.
 
 ## Development
 
-Chessguessr is built with [Remix](https://remix.run/), Typescript, Tailwind, Firebase (for keeping track of puzzle stats).
+Chessguessr is built with [Remix](https://remix.run/), Typescript, Tailwind, Firestore (for puzzle stats and optional accounts).
 
 ## REST API
 

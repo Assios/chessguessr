@@ -1,13 +1,16 @@
 import { Chessguessr } from "../components/Chessguessr";
-import type { LoaderFunction, MetaFunction } from "@remix-run/node";
+import type {
+  HeadersFunction,
+  LoaderFunction,
+  MetaFunction,
+} from "@remix-run/node";
 import { json } from "@remix-run/node";
 import { useLoaderData, useOutletContext } from "@remix-run/react";
 import { getGames } from "~/models/game.server";
-import { db } from "../firebase/firebaseConfig";
-import { getDoc, doc } from "firebase/firestore";
 import { useEffect } from "react";
 import type { OutletContextType } from "~/utils/types";
 import type { CatchBoundaryComponent } from "@remix-run/react/routeModules";
+import { midnightUtcTomorrow } from "~/utils/utils";
 
 export const meta: MetaFunction = ({ data }) => {
   if (!data?.game) return {};
@@ -39,10 +42,28 @@ export const loader: LoaderFunction = async () => {
     throw new Response("No game found for today", { status: 404 });
   }
 
-  const docRef = doc(db, "stats", dailyGame.id.toString());
-  const docSnap = await getDoc(docRef);
+  const untilMidnight = Math.floor(
+    (midnightUtcTomorrow().getTime() - Date.now()) / 1000
+  );
 
-  return json({ game: dailyGame, stats: docSnap.data() });
+  return json(
+    { game: dailyGame },
+    {
+      headers: {
+        "Cache-Control": `public, max-age=0, s-maxage=${Math.max(
+          0,
+          untilMidnight
+        )}`,
+      },
+    }
+  );
+};
+
+export const headers: HeadersFunction = ({ loaderHeaders }) => {
+  const headers: Record<string, string> = {};
+  const cacheControl = loaderHeaders.get("Cache-Control");
+  if (cacheControl) headers["Cache-Control"] = cacheControl;
+  return headers;
 };
 
 export const CatchBoundary: CatchBoundaryComponent = () => {
@@ -80,7 +101,7 @@ export const CatchBoundary: CatchBoundaryComponent = () => {
 };
 
 export default function Index() {
-  const { game, stats } = useLoaderData();
+  const { game } = useLoaderData();
 
   const {
     showModal,
@@ -104,7 +125,6 @@ export default function Index() {
             showTutorial={showTutorial}
             setShowTutorial={setShowTutorial}
             game={game}
-            stats={stats}
             shouldUpdateStats={true}
           />
         )}

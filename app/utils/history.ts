@@ -34,11 +34,18 @@ export const historyEntry = (
 };
 
 // The first finished result for a puzzle wins; replays never overwrite it.
-export const recordResult = (date: string, entry: HistoryEntry) => {
+export const recordResult = (date: string, entry: HistoryEntry) =>
+  mergeHistory({ [date]: entry });
+
+export const mergeHistory = (entries: Record<string, HistoryEntry>) => {
   try {
     const games = readHistory();
-    if (games[date]) return;
-    const stored: StoredHistory = { v: 1, games: { ...games, [date]: entry } };
+    const missing = Object.entries(entries).filter(([date]) => !games[date]);
+    if (!missing.length) return;
+    const stored: StoredHistory = {
+      v: 1,
+      games: { ...games, ...Object.fromEntries(missing) },
+    };
     localStorage.setItem(KEY, JSON.stringify(stored));
   } catch {}
 };

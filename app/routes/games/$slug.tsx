@@ -105,7 +105,7 @@ export const loader: LoaderFunction = async ({ params, request }) => {
 };
 
 export default function Index() {
-  const { game, stats } = useLoaderData();
+  const { game } = useLoaderData();
 
   const {
     showModal,
@@ -150,7 +150,6 @@ export default function Index() {
           showTutorial={showTutorial}
           setShowTutorial={setShowTutorial}
           game={game}
-          stats={stats}
           shouldUpdateStats={false}
         />
       )}

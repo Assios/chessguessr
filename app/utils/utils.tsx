@@ -19,6 +19,9 @@ export const reloadForNewPuzzle = () => {
   window.setTimeout(() => window.location.reload(), 5000);
 };
 
+export const utcDate = (ms = Date.now()) =>
+  new Date(ms).toISOString().split("T")[0];
+
 export const midnightUtcTomorrow = () => {
   const now = new Date();
 

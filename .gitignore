@@ -16,3 +16,4 @@ api/*
 
 app/tailwind.css
 .DS_Store
+.env*

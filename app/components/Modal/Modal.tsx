@@ -1,4 +1,6 @@
 import { Link, useOutletContext } from '@remix-run/react';
+import { useEffect, useState } from 'react';
+import { SignInButtons } from '~/components/Account';
 import Countdown from 'react-countdown';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { Dialog } from '~/components/Dialog';
@@ -8,6 +10,7 @@ import Distribution from './Distribution';
 import {
   countdownRenderer,
   GameLink,
+  getCurrentStreak,
   midnightUtcTomorrow,
   reloadForNewPuzzle,
 } from '~/utils/utils';
@@ -84,7 +87,6 @@ interface ModalProps {
   guesses: FormattedGuessRow[];
   turn: number;
   playerStats: PlayerStats;
-  puzzleStats: PuzzleStats | undefined;
   gameStatus: GameStatus;
   shouldUpdateStats: boolean;
 }
@@ -96,14 +98,23 @@ export default function Modal({
   guesses,
   turn,
   playerStats,
-  puzzleStats,
   gameStatus,
   shouldUpdateStats,
 }: ModalProps) {
-  const { trackEvent } = useOutletContext<OutletContextType>();
+  const { trackEvent, accountState } = useOutletContext<OutletContextType>();
   const [copied, copy] = useCopyToClipboard();
+  const [puzzleStats, setPuzzleStats] = useState<PuzzleStats>();
 
   const isOver = gameStatus !== GameStatus.IN_PROGRESS;
+  const shownStats = accountState.account?.stats ?? playerStats;
+
+  useEffect(() => {
+    if (!isOver || !showModal || puzzleStats) return;
+    fetch(`/api/stats/${game.id}`)
+      .then((response) => (response.ok ? response.json() : undefined))
+      .then(setPuzzleStats)
+      .catch(() => {});
+  }, [isOver, showModal, game.id]);
   const solved = gameStatus === GameStatus.SOLVED;
   const solvedPercentage = getSolvedPercentage(puzzleStats);
   const averageNumberOfTurns = getAverageNumberOfTurns(puzzleStats);
@@ -204,14 +215,28 @@ export default function Modal({
               </span>
             </p>
           )}
+          {accountState.loaded && !accountState.account && (
+            <div className="mt-5 rounded-lg bg-base-content/5 p-3">
+              <p className="mb-3 text-sm sm:text-base">
+                <span className="font-semibold">
+                  Keep your {getCurrentStreak(playerStats) > 1
+                    ? `${getCurrentStreak(playerStats)}-day streak`
+                    : 'results'}{' '}
+                  on every device.
+                </span>{' '}
+                Sign in to save your results.
+              </p>
+              <SignInButtons providers={accountState.providers} />
+            </div>
+          )}
         </section>
       )}
 
       <section className={isOver ? 'mt-6' : ''}>
-        <StatsCards playerStats={playerStats} />
-        {playerStats?.guesses && (
+        <StatsCards playerStats={shownStats} />
+        {shownStats?.guesses && (
           <Distribution
-            guessDistribution={playerStats.guesses}
+            guessDistribution={shownStats.guesses}
             highlight={solved && shouldUpdateStats ? turn : undefined}
           />
         )}

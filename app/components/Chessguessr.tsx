@@ -5,7 +5,7 @@ import { Grid } from './Grid';
 import { Row } from './Row';
 import Modal from './Modal/Modal';
 import { GameStatus } from '~/utils/types';
-import type { GameType, PuzzleStats } from '~/utils/types';
+import type { GameType } from '~/utils/types';
 import TutorialModal from './TutorialModal';
 import Countdown from 'react-countdown';
 import {
@@ -20,7 +20,6 @@ import useCopyToClipboard from '~/hooks/useCopyToClipboard';
 
 export const Chessguessr = ({
   game,
-  stats,
   showModal,
   setShowModal,
   showTutorial,
@@ -28,7 +27,6 @@ export const Chessguessr = ({
   shouldUpdateStats,
 }: {
   game: GameType;
-  stats?: PuzzleStats;
   showModal: boolean;
   setShowModal: (show: boolean) => void;
   showTutorial: boolean;
@@ -109,7 +107,6 @@ export const Chessguessr = ({
         setShowModal={setShowModal}
         guesses={guesses}
         playerStats={playerStats}
-        puzzleStats={stats}
         shouldUpdateStats={shouldUpdateStats}
       />
       <TutorialModal
