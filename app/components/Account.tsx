@@ -4,8 +4,9 @@ import toast from 'react-hot-toast';
 import { Dialog } from './Dialog';
 import { signInUrl } from '~/utils/account';
 import type { Provider } from '~/utils/account';
-import type { PlayerStats } from '~/utils/types';
+import type { OutletContextType, PlayerStats } from '~/utils/types';
 import type { HistoryEntry } from '~/utils/history';
+import { getCurrentStreak } from '~/utils/utils';
 import StatsCards from './Modal/StatsCards';
 import Distribution from './Modal/Distribution';
 
@@ -17,12 +18,34 @@ const PROVIDER_NAMES: Record<Provider, string> = {
 export const SignInButtons = ({
   providers,
   verb = 'Continue',
+  surface,
+  trackEvent,
 }: {
   providers: Provider[];
   verb?: string;
+  surface: string;
+  trackEvent: OutletContextType['trackEvent'];
 }) => {
   const location = useLocation();
   const returnTo = location.pathname + location.search;
+
+  const onClick = (event: React.MouseEvent<HTMLAnchorElement>, provider: Provider) => {
+    const props = { surface, provider };
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      trackEvent('Click sign in', { props });
+      return;
+    }
+    event.preventDefault();
+    const href = event.currentTarget.href;
+    let left = false;
+    const leave = () => {
+      if (left) return;
+      left = true;
+      window.location.assign(href);
+    };
+    trackEvent('Click sign in', { props, callback: leave });
+    window.setTimeout(leave, 400);
+  };
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row">
@@ -30,6 +53,7 @@ export const SignInButtons = ({
         <a
           key={provider}
           href={signInUrl(provider, returnTo)}
+          onClick={(event) => onClick(event, provider)}
           className={`btn normal-case text-base sm:flex-1 ${
             provider === 'lichess' ? 'btn-primary' : 'btn-outline'
           }`}
@@ -45,26 +69,57 @@ export const SignInDialog = ({
   open,
   onClose,
   providers,
+  trackEvent,
+  stats,
 }: {
   open: boolean;
   onClose: () => void;
   providers: Provider[];
-}) => (
-  <Dialog open={open} onClose={onClose} title="Sign in" labelId="signin-title">
-    <p className="mb-4 leading-relaxed">
-      Keep your streak and results on every device. Signing in is optional, and
-      the game works the same without an account.
-    </p>
-    <SignInButtons providers={providers} />
-    <p className="mt-4 text-sm opacity-70">
-      We only store your username and your results. See the{' '}
-      <a className="link" href="/privacy">
-        privacy policy
-      </a>
-      .
-    </p>
-  </Dialog>
-);
+  trackEvent: OutletContextType['trackEvent'];
+  stats?: PlayerStats | null;
+}) => {
+  const streak = stats ? getCurrentStreak(stats) : 0;
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={stats ? 'Keep your progress safe' : 'Sign in'}
+      labelId="signin-title"
+    >
+      {stats ? (
+        <>
+          <p className="leading-relaxed">
+            You've played {stats.gamesPlayed} puzzles
+            {streak > 1 ? ` and are on a ${streak}-day streak` : ''}. All of it is
+            saved only in this browser, so a new phone or cleared browser data
+            would lose it. Sign in to keep it on every device.
+          </p>
+          <div className="my-4">
+            <StatsCards playerStats={stats} />
+          </div>
+        </>
+      ) : (
+        <p className="mb-4 leading-relaxed">
+          Your streak and results are saved only in this browser. Sign in to keep
+          them on every device. It's optional, and the game works the same
+          without an account.
+        </p>
+      )}
+      <SignInButtons
+        providers={providers}
+        surface={stats ? 'prompt' : 'navbar'}
+        trackEvent={trackEvent}
+      />
+      <p className="mt-4 text-sm opacity-70">
+        We only store your username and your results. See the{' '}
+        <a className="link" href="/privacy">
+          privacy policy
+        </a>
+        .
+      </p>
+    </Dialog>
+  );
+};
 
 const since = (history: Record<string, HistoryEntry>) => {
   const first = Object.keys(history).sort()[0];

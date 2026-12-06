@@ -70,7 +70,7 @@ export type OutletContextType = {
   trackPageview: () => void;
   trackEvent: (
     eventName: string,
-    options?: { props?: Record<string, string> }
+    options?: { props?: Record<string, string>; callback?: () => void }
   ) => void;
   showNavbarStats: boolean;
   setShowNavbarStats: (show: boolean) => void;

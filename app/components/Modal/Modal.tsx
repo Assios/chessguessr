@@ -106,6 +106,7 @@ export default function Modal({
   const [puzzleStats, setPuzzleStats] = useState<PuzzleStats>();
 
   const isOver = gameStatus !== GameStatus.IN_PROGRESS;
+  const streak = getCurrentStreak(playerStats);
   const shownStats = accountState.account?.stats ?? playerStats;
 
   useEffect(() => {
@@ -219,14 +220,17 @@ export default function Modal({
             <div className="mt-5 rounded-lg bg-base-content/5 p-3">
               <p className="mb-3 text-sm sm:text-base">
                 <span className="font-semibold">
-                  Keep your {getCurrentStreak(playerStats) > 1
-                    ? `${getCurrentStreak(playerStats)}-day streak`
-                    : 'results'}{' '}
-                  on every device.
+                  {streak > 1
+                    ? `Your ${streak}-day streak is saved only in this browser.`
+                    : 'Your results are saved only in this browser.'}
                 </span>{' '}
-                Sign in to save your results.
+                Sign in to keep {streak > 1 ? 'it' : 'them'} on every device.
               </p>
-              <SignInButtons providers={accountState.providers} />
+              <SignInButtons
+                providers={accountState.providers}
+                surface="result"
+                trackEvent={trackEvent}
+              />
             </div>
           )}
         </section>

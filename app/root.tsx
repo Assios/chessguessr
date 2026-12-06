@@ -57,6 +57,10 @@ const readLocalStats = (): PlayerStats | null => {
   }
 };
 
+const SIGN_IN_SEEN = "cg-signin-seen";
+const SIGN_IN_NEWS_UNTIL = Date.UTC(2026, 11, 20);
+const SAVE_PROMPT_GAMES = 30;
+
 export const CANONICAL_ORIGIN = "https://www.chessguessr.com";
 
 const structuredData = {
@@ -284,6 +288,36 @@ export default function App() {
       .catch(() => setAccountState((prev) => ({ ...prev, loaded: true })));
   }, [setAccount]);
 
+  const [signInDot, setSignInDot] = useState(false);
+  const [savePrompt, setSavePrompt] = useState<PlayerStats | null>(null);
+
+  useEffect(() => {
+    if (!accountState.loaded || accountState.account) return;
+    try {
+      if (localStorage.getItem(SIGN_IN_SEEN)) return;
+    } catch {
+      return;
+    }
+    const stats = readLocalStats();
+    if (!stats?.gamesPlayed) return;
+    if (stats.gamesPlayed >= SAVE_PROMPT_GAMES) setSavePrompt(stats);
+    else if (Date.now() < SIGN_IN_NEWS_UNTIL) setSignInDot(true);
+  }, [accountState.loaded, accountState.account]);
+
+  const markSignInSeen = () => {
+    setSignInDot(false);
+    try {
+      localStorage.setItem(SIGN_IN_SEEN, "1");
+    } catch {}
+  };
+
+  const showSavePrompt =
+    !!savePrompt && !accountState.account && !showModal && !showTutorial && !showAccount;
+
+  useEffect(() => {
+    if (showSavePrompt) markSignInSeen();
+  }, [showSavePrompt]);
+
   const { trackPageview, trackEvent } = useMemo(
     () =>
       Plausible({
@@ -331,13 +365,13 @@ export default function App() {
   useEffect(() => {
     const bmcWidget = document.getElementById("bmc-wbtn");
     if (bmcWidget) {
-      if (showModal || showTutorial || showAccount || showImportDialog) {
+      if (showModal || showTutorial || showAccount || showImportDialog || showSavePrompt) {
         bmcWidget.style.visibility = "hidden";
       } else {
         bmcWidget.style.removeProperty("visibility");
       }
     }
-  }, [showModal, showTutorial, showAccount, showImportDialog]);
+  }, [showModal, showTutorial, showAccount, showImportDialog, showSavePrompt]);
 
   return (
     <html data-theme="corporate" lang="en">
@@ -364,13 +398,25 @@ export default function App() {
             setShowTutorial={setShowTutorial}
             setShowModal={setShowModal}
             showNavbarStats={showNavbarStats}
-            setShowAccount={setShowAccount}
+            onSignIn={() => {
+              markSignInSeen();
+              setShowAccount(true);
+            }}
             signedIn={!!accountState.account}
+            signInDot={signInDot}
           />
           <SignInDialog
             open={showAccount && !accountState.account}
             onClose={() => setShowAccount(false)}
             providers={accountState.providers}
+            trackEvent={trackEvent}
+          />
+          <SignInDialog
+            open={showSavePrompt}
+            onClose={() => setSavePrompt(null)}
+            providers={accountState.providers}
+            trackEvent={trackEvent}
+            stats={savePrompt}
           />
           <ImportDialog
             open={showImportDialog}

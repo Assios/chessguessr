@@ -118,6 +118,7 @@ solutions in this file are public too.
 | `cg-stats` | lifetime stats: `{ gamesPlayed, currentStreak, lastPlayed, guesses: {1..5, failed} }` |
 | `cg-tutorial` | `true` once the how-to-play modal has been shown |
 | `cg-history` | `{ v: 1, games: { [puzzleDate]: { s: 'W'\|'L', t, g: ['ggyxb', …], a: 0\|1 } } }`, one entry per finished puzzle, first result wins |
+| `cg-signin-seen` | set once a signed-out player has seen the sign-in news (navbar dot, or the one-time prompt for players with 30+ games) |
 | `theme` | `corporate` or `lichess-dark` (a legacy `light` value is migrated in `root.tsx`) |
 
 Real players have years of streaks in these keys. Any shape change needs a read-side

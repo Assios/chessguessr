@@ -110,7 +110,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 
 export default function Profile() {
   const { firstDate } = useLoaderData<{ firstDate: string }>();
-  const { accountState, setAccount, setShowNavbarStats, canImport, showImport } =
+  const { accountState, setAccount, setShowNavbarStats, canImport, showImport, trackEvent } =
     useOutletContext<OutletContextType>();
   const { loaded, account, providers } = accountState;
   const navigate = useNavigate();
@@ -132,7 +132,7 @@ export default function Profile() {
           Sign in to keep your streak and results on every device. Signing in
           is optional, and the game works the same without an account.
         </p>
-        <SignInButtons providers={providers} />
+        <SignInButtons providers={providers} surface="profile" trackEvent={trackEvent} />
       </div>
     );
   }
@@ -244,7 +244,12 @@ export default function Profile() {
             <p className="mb-2 text-sm opacity-70">
               Add another way to sign in to this account:
             </p>
-            <SignInButtons providers={unlinked} verb="Link" />
+            <SignInButtons
+              providers={unlinked}
+              verb="Link"
+              surface="profile-link"
+              trackEvent={trackEvent}
+            />
           </div>
         )}
         <form method="post" action="/auth/logout">

@@ -4,8 +4,9 @@ interface NavbarProps {
   setShowModal: (value: boolean | ((prev: boolean) => boolean)) => void;
   setShowTutorial: (value: boolean | ((prev: boolean) => boolean)) => void;
   showNavbarStats: boolean;
-  setShowAccount: (show: boolean) => void;
+  onSignIn: () => void;
   signedIn: boolean;
+  signInDot: boolean;
 }
 
 const personIcon = (filled: boolean) => (
@@ -30,8 +31,9 @@ export const Navbar = ({
   setShowModal,
   setShowTutorial,
   showNavbarStats,
-  setShowAccount,
+  onSignIn,
   signedIn,
+  signInDot,
 }: NavbarProps) => {
   return (
     <div className="navbar min-h-[3.25rem] py-0 sm:min-h-[4rem] sm:py-2 bg-primary text-primary-content">
@@ -124,10 +126,15 @@ export const Navbar = ({
         ) : (
           <button
             className="btn btn-ghost btn-circle"
-            onClick={() => setShowAccount(true)}
-            aria-label="Sign in"
+            onClick={onSignIn}
+            aria-label={signInDot ? "Sign in (new)" : "Sign in"}
           >
-            {personIcon(false)}
+            <div className="indicator">
+              {signInDot && (
+                <span className="indicator-item h-2.5 w-2.5 rounded-full bg-warning" />
+              )}
+              {personIcon(false)}
+            </div>
           </button>
         )}
 
