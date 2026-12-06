@@ -4,6 +4,7 @@ import { Link, useLoaderData, useNavigate, useOutletContext } from '@remix-run/r
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { SignInButtons } from '~/components/Account';
+import ResultCalendar from '~/components/ResultCalendar';
 import Distribution from '~/components/Modal/Distribution';
 import StatsCards from '~/components/Modal/StatsCards';
 import { getGames } from '~/models/game.server';
@@ -194,7 +195,7 @@ export default function Profile() {
       <Section title="Statistics">
         {account.stats?.gamesPlayed ? (
           <>
-            <StatsCards playerStats={account.stats} />
+            <StatsCards playerStats={account.stats} bestStreak={account.bestStreak} />
             <Distribution guessDistribution={account.stats.guesses} />
           </>
         ) : (
@@ -211,6 +212,7 @@ export default function Profile() {
       <Section title="Your games">
         {dates.length ? (
           <>
+            <ResultCalendar history={account.history} />
             <ul className="-mx-3">
               {dates.slice(0, shown).map((date) => (
                 <GameRow

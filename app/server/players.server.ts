@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { commit, getDoc, runTransaction } from './firestore.server';
 import type { Identity } from './oauth.server';
-import { importLocal, recordResult } from './results';
+import { bestStreak, importLocal, recordResult } from './results';
 import type { Player } from './results';
 import type { HistoryEntry } from '~/utils/history';
 import type { Account } from '~/utils/account';
@@ -23,6 +23,7 @@ export const toAccount = (player: Player): Account => ({
   google: !!player.google,
   stats: player.stats ?? null,
   importedAt: player.importedAt ?? null,
+  bestStreak: bestStreak({ ...player, history: player.history ?? {} }),
   history: Object.fromEntries(
     Object.entries(player.history ?? {}).map(([date, { s, t, g, a }]) => [date, { s, t, g, a }])
   ),

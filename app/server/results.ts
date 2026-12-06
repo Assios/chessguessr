@@ -12,6 +12,7 @@ export type Player = {
   google?: string;
   stats?: PlayerStats;
   importedAt?: string;
+  bestStreak?: number;
   history: Record<string, StoredEntry>;
 };
 
@@ -77,6 +78,27 @@ export const applyDaily = (
   };
 };
 
+// Longest run of daily wins in the history, with the same rule as applyDaily.
+export const longestStreak = (history: Record<string, HistoryEntry>) => {
+  let best = 0;
+  let current = 0;
+  let previous: string | null = null;
+  for (const date of Object.keys(history).sort()) {
+    const entry = history[date];
+    if (entry.a) continue;
+    if (entry.s === 'L') current = 0;
+    else current = previous && Date.parse(date) - Date.parse(previous) === DAY ? current + 1 : 1;
+    previous = date;
+    best = Math.max(best, current);
+  }
+  return best;
+};
+
+export const bestStreak = (player: Player) =>
+  Math.max(player.bestStreak ?? 0, player.stats?.currentStreak ?? 0, longestStreak(player.history));
+
+const withBestStreak = (player: Player): Player => ({ ...player, bestStreak: bestStreak(player) });
+
 // The first result for a puzzle wins, as in the local history.
 export const recordResult = (
   player: Player,
@@ -86,7 +108,7 @@ export const recordResult = (
   if (player.history[date]) return { player, recorded: false };
   const history = { ...player.history, [date]: entry };
   const stats = entry.a ? player.stats : applyDaily(player.stats ?? emptyStats(), date, entry);
-  return { player: { ...player, history, stats }, recorded: true };
+  return { player: withBestStreak({ ...player, history, stats }), recorded: true };
 };
 
 const count = (value: unknown, max = 100000) =>
@@ -145,7 +167,7 @@ export const importLocal = (
   // played more games since signing up.
   const stats = sanitizeStats(input.stats);
   if (player.importedAt || !stats || stats.gamesPlayed <= (player.stats?.gamesPlayed ?? 0)) {
-    return { ...player, history };
+    return withBestStreak({ ...player, history });
   }
-  return { ...player, history, stats, importedAt: now };
+  return withBestStreak({ ...player, history, stats, importedAt: now });
 };

@@ -8,7 +8,13 @@ const Stat = ({ label, value }: { label: string; value: number | string }) => (
   </div>
 );
 
-const StatsCards = ({ playerStats }: { playerStats: PlayerStats }) => {
+const StatsCards = ({
+  playerStats,
+  bestStreak,
+}: {
+  playerStats: PlayerStats;
+  bestStreak?: number;
+}) => {
   let numWins = 0;
 
   for (let i = 1; i < 6; i++) {
@@ -20,13 +26,14 @@ const StatsCards = ({ playerStats }: { playerStats: PlayerStats }) => {
   );
 
   return (
-    <dl className="grid grid-cols-3 gap-2">
+    <dl className={`grid gap-2 ${bestStreak === undefined ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`}>
       <Stat label="Played" value={playerStats.gamesPlayed} />
       <Stat
         label="Win %"
         value={playerStats.gamesPlayed ? winPercentage : 0}
       />
       <Stat label="Current streak" value={getCurrentStreak(playerStats)} />
+      {bestStreak !== undefined && <Stat label="Best streak" value={bestStreak} />}
     </dl>
   );
 };

@@ -4,6 +4,7 @@ import {
   applyDaily,
   emptyStats,
   importLocal,
+  longestStreak,
   recordResult,
   sanitizeEntry,
   scoreGame,
@@ -116,4 +117,27 @@ test('importLocal only marks the import done when it takes the device stats', ()
   const kept = importLocal(playedMore, { stats: local }, today, 'now');
   assert.equal(kept.stats?.gamesPlayed, 50);
   assert.equal(kept.importedAt, undefined);
+});
+
+test('longestStreak follows the daily streak rule and ignores archive games', () => {
+  const w = (a: 0 | 1 = 0) => ({ s: 'W' as const, t: 1, g: ['ggggg'], a });
+  const l = { s: 'L' as const, t: 5, g: Array(5).fill('xxxxx'), a: 0 as const };
+  assert.equal(longestStreak({}), 0);
+  assert.equal(
+    longestStreak({
+      '2026-11-01': w(), '2026-11-02': w(), '2026-11-03': w(),
+      '2026-11-04': l, '2026-11-05': w(), '2026-11-07': w(), '2026-11-08': w(1),
+    }),
+    3
+  );
+});
+
+test('recordResult and importLocal keep the best streak', () => {
+  const stats = { ...emptyStats(), gamesPlayed: 10, currentStreak: 6, lastPlayed: '2026-12-04' };
+  const imported = importLocal(player(), { stats }, '2026-12-06', 'now');
+  assert.equal(imported.bestStreak, 6);
+
+  const lost = recordResult(imported, '2026-12-05', { s: 'L', t: 5, g: Array(5).fill('xxxxx'), a: 0 });
+  assert.equal(lost.player.stats?.currentStreak, 0);
+  assert.equal(lost.player.bestStreak, 6);
 });

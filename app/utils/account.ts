@@ -7,6 +7,7 @@ export type Account = {
   google: boolean;
   stats: PlayerStats | null;
   importedAt: string | null;
+  bestStreak: number;
   history: Record<string, HistoryEntry>;
 };
 
