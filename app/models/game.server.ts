@@ -19293,6 +19293,23 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1877,
       "bRating": 2001,
       "id": 1629
+    },
+    {
+      "date": "2026-12-07",
+      "fen": "r4r2/p6k/1pn4n/3q1p1Q/2pPR3/P1P3Np/1B5P/6RK w - - 4 29",
+      "solution": [
+        "Bc1",
+        "Rf6",
+        "Bxh6",
+        "Rxh6",
+        "Qxf5+"
+      ],
+      "gameUrl": "https://lichess.org/5O3INxJ1/white#56",
+      "white": "falsemate",
+      "black": "Talaat84",
+      "wRating": 2313,
+      "bRating": 2429,
+      "id": 1630
     }
   ];
 }
