@@ -141,6 +141,23 @@ export const getDoc = async <T = Data>(
   }
 };
 
+export const listDocs = async <T = Data>(collection: string): Promise<(T & { id: string })[]> => {
+  const docs: (T & { id: string })[] = [];
+  let pageToken = '';
+  do {
+    const query = new URLSearchParams({ pageSize: '300', ...(pageToken ? { pageToken } : {}) });
+    const page = await request<{
+      documents?: { name: string; fields?: Record<string, Value> }[];
+      nextPageToken?: string;
+    }>('GET', `${docName(collection)}?${query}`);
+    for (const doc of page.documents ?? []) {
+      docs.push({ ...(fromFields(doc.fields ?? {}) as T), id: doc.name.split('/').pop()! });
+    }
+    pageToken = page.nextPageToken ?? '';
+  } while (pageToken);
+  return docs;
+};
+
 export type Write =
   | { set: string; data: Data }
   | { delete: string }
