@@ -28,7 +28,8 @@ contracts.
 - Optional accounts: Lichess OAuth (PKCE, no app registration) and Google
   (enabled only when `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` are set), with a
   signed cookie session (`app/server/session.server.ts`).
-- Plausible analytics via a proxy (`chessguessr-proxy.vercel.app`).
+- Plausible analytics, sent straight to plausible.io. The old proxy
+  (`chessguessr-proxy.vercel.app`) used half the Vercel team's 1M CDN requests.
 - Hosted on Vercel (`serverBuildTarget: "vercel"`, `server.js`).
 
 ## Commands

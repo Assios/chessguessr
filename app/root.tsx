@@ -322,7 +322,6 @@ export default function App() {
     () =>
       Plausible({
         domain: "chessguessr.com",
-        apiHost: "https://chessguessr-proxy.vercel.app",
       }),
     []
   );
