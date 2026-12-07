@@ -19310,6 +19310,23 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 2313,
       "bRating": 2429,
       "id": 1630
+    },
+    {
+      "date": "2026-12-08",
+      "fen": "5rk1/p4ppp/1p2bn2/qQ1p4/2rPp3/P1N1P1P1/1P3PBP/R1R3K1 b - - 5 17",
+      "solution": [
+        "Rxc3",
+        "Qxa5",
+        "Rxc1+",
+        "Rxc1",
+        "bxa5"
+      ],
+      "gameUrl": "https://lichess.org/dNO6zprz/black#33",
+      "white": "MarkLustre2022",
+      "black": "sirkalaba",
+      "wRating": 1984,
+      "bRating": 1973,
+      "id": 1631
     }
   ];
 }
