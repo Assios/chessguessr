@@ -19327,6 +19327,23 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1984,
       "bRating": 1973,
       "id": 1631
+    },
+    {
+      "date": "2026-12-09",
+      "fen": "2r2k1r/3nb1pp/p1q5/8/2bpN1P1/1Q5P/PP1B1P2/1KR1R3 w - - 0 26",
+      "solution": [
+        "Qf3+",
+        "Kg8",
+        "Rxc4",
+        "Qxc4",
+        "Rc1"
+      ],
+      "gameUrl": "https://lichess.org/YP1ZPL52/white#50",
+      "white": "ConwyCastle",
+      "black": "GRIGORICH",
+      "wRating": 2255,
+      "bRating": 2224,
+      "id": 1632
     }
   ];
 }
