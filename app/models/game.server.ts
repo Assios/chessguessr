@@ -19361,6 +19361,57 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1799,
       "bRating": 1833,
       "id": 1633
+    },
+    {
+      "date": "2026-12-11",
+      "fen": "2r3k1/1p3pp1/r3p2P/p3q3/7P/2pQB3/P1P5/1KR4R b - - 2 26",
+      "solution": [
+        "Rd6",
+        "Qe2",
+        "Rd2",
+        "Qf1",
+        "Qxe3"
+      ],
+      "gameUrl": "https://lichess.org/fXt92kDy/black#51",
+      "white": "kipli_mjlk",
+      "black": "pillopaido",
+      "wRating": 2129,
+      "bRating": 2268,
+      "id": 1634
+    },
+    {
+      "date": "2026-12-11",
+      "fen": "r1b1k2r/ppp2pp1/2p5/2P5/4Pq2/2PQ1P2/PP2B2P/RN1K3R b kq - 0 16",
+      "solution": [
+        "Bh3",
+        "Kc2",
+        "Rd8",
+        "Qc4",
+        "Be6"
+      ],
+      "gameUrl": "https://lichess.org/Wi2ZWhHK/black#31",
+      "white": "Cusengan",
+      "black": "bigbetter98",
+      "wRating": 2169,
+      "bRating": 2112,
+      "id": 1635
+    },
+    {
+      "date": "2026-12-12",
+      "fen": "4r1k1/3q1ppp/p4b2/1p2p3/3pQn2/PP3N2/2P1BPPP/2R2RK1 b - - 7 31",
+      "solution": [
+        "Qg4",
+        "Nd2",
+        "Nxe2+",
+        "Kh1",
+        "Qxe4"
+      ],
+      "gameUrl": "https://lichess.org/zHtfMyNK/black#61",
+      "white": "sagalakoviskander",
+      "black": "EnverPasha1922",
+      "wRating": 1662,
+      "bRating": 1717,
+      "id": 1636
     }
   ];
 }
