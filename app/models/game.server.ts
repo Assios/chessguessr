@@ -19380,7 +19380,7 @@ export async function getGames(): Promise<Array<GameType>> {
       "id": 1634
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "fen": "r1b1k2r/ppp2pp1/2p5/2P5/4Pq2/2PQ1P2/PP2B2P/RN1K3R b kq - 0 16",
       "solution": [
         "Bh3",
@@ -19397,7 +19397,7 @@ export async function getGames(): Promise<Array<GameType>> {
       "id": 1635
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "fen": "4r1k1/3q1ppp/p4b2/1p2p3/3pQn2/PP3N2/2P1BPPP/2R2RK1 b - - 7 31",
       "solution": [
         "Qg4",
@@ -19412,6 +19412,23 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1662,
       "bRating": 1717,
       "id": 1636
+    },
+    {
+      "date": "2026-12-14",
+      "fen": "6rk/8/1B5p/P1Pq1Q2/3pp3/8/6rP/4RR1K b - - 0 39",
+      "solution": [
+        "Rg1+",
+        "Rxg1",
+        "Qxf5",
+        "Rxg8+",
+        "Kxg8"
+      ],
+      "gameUrl": "https://lichess.org/WmWd8Dni/black#77",
+      "white": "cHeSsChIrAg",
+      "black": "Fmfabricioflores",
+      "wRating": 2184,
+      "bRating": 2110,
+      "id": 1637
     }
   ];
 }
