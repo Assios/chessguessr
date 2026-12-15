@@ -19446,6 +19446,40 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1800,
       "bRating": 1808,
       "id": 1638
+    },
+    {
+      "date": "2026-12-16",
+      "fen": "5r1k/7P/2p1Rr2/p5p1/5q2/2Q5/PP6/3K3R b - - 2 32",
+      "solution": [
+        "Rd8+",
+        "Kc2",
+        "Qf5+",
+        "Kc1",
+        "Qxe6"
+      ],
+      "gameUrl": "https://lichess.org/zQYtfpA5/black#63",
+      "white": "abamaths",
+      "black": "asmyslov",
+      "wRating": 1801,
+      "bRating": 1809,
+      "id": 1639
+    },
+    {
+      "date": "2026-12-17",
+      "fen": "rn1qk2r/ppp2ppp/5n2/1Q2P3/4pPb1/8/PPP3PP/RNB1KB1R b KQkq - 2 8",
+      "solution": [
+        "c6",
+        "Qxb7",
+        "Qd1+",
+        "Kf2",
+        "Qxc1"
+      ],
+      "gameUrl": "https://lichess.org/MC8HZjo7/black#15",
+      "white": "nekpol",
+      "black": "comeback_kid",
+      "wRating": 1818,
+      "bRating": 1852,
+      "id": 1640
     }
   ];
 }
