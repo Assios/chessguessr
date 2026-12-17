@@ -19480,6 +19480,59 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1818,
       "bRating": 1852,
       "id": 1640
+    },
+    {
+      "date": "2026-12-18",
+      "fen": "2krr3/ppp2ppp/1qn3b1/3p4/1b1P4/1Q1B1P2/PPP1N1PP/1KBR3R b - - 9 17",
+      "solution": [
+        "Na5",
+        "Qa4",
+        "Bxd3",
+        "Rxd3",
+        "Rxe2"
+      ],
+      "gameUrl": "https://lichess.org/ifL9Ql2P/black#33",
+      "white": "Cadlag",
+      "black": "chechess888",
+      "bTitle": "FM",
+      "wRating": 2376,
+      "bRating": 2496,
+      "id": 1641
+    },
+    {
+      "date": "2026-12-19",
+      "fen": "3r2k1/1b2npp1/p3pn1p/4N3/3P3Q/2r3R1/1q3PPP/1B1R2K1 w - - 0 25",
+      "solution": [
+        "Qxf6",
+        "Rxg3",
+        "Qxf7+",
+        "Kh8",
+        "hxg3"
+      ],
+      "gameUrl": "https://lichess.org/Hi82MpCx/white#48",
+      "white": "Leoooo948",
+      "black": "chef26",
+      "bTitle": "FM",
+      "wRating": 2289,
+      "bRating": 2397,
+      "id": 1642
+    },
+    {
+      "date": "2026-12-20",
+      "fen": "r2q4/1p1bbkrQ/4pn1p/3p4/3P1R2/P1p1P1P1/6P1/1B3RK1 w - - 4 24",
+      "solution": [
+        "Bg6+",
+        "Kf8",
+        "Qh8+",
+        "Rg8",
+        "Qxh6+"
+      ],
+      "gameUrl": "https://lichess.org/Bd0GH2tt/white#46",
+      "white": "mohmohcom",
+      "black": "Entuzijasta",
+      "wRating": 2064,
+      "bRating": 2127,
+      "id": 1643
     }
   ];
 }
