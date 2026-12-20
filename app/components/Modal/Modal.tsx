@@ -119,6 +119,8 @@ const CluesBoard = () => (
   </svg>
 );
 
+const CHESSCLUES_NEW_UNTIL = Date.UTC(2027, 0, 18);
+
 const ChesscluesCard = () => (
   <a
     href="https://chessclues.com/?utm_source=chessguessr&utm_medium=referral&utm_content=result_sheet"
@@ -130,9 +132,11 @@ const ChesscluesCard = () => (
     <span className="min-w-0 flex-1 text-sm sm:text-base">
       <span className="flex items-center gap-2 font-semibold">
         Chessclues
-        <span className="cg-clues-pill rounded-full px-2 py-0.5 text-xs font-bold uppercase leading-none tracking-wide">
-          New
-        </span>
+        {Date.now() < CHESSCLUES_NEW_UNTIL && (
+          <span className="cg-clues-pill rounded-full px-2 py-0.5 text-xs font-bold uppercase leading-none tracking-wide">
+            New
+          </span>
+        )}
       </span>
       <span className="block opacity-80">
         A daily logic puzzle: find the hidden chess pieces from how many squares they attack.
