@@ -19533,6 +19533,23 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 2064,
       "bRating": 2127,
       "id": 1643
+    },
+    {
+      "date": "2026-12-21",
+      "fen": "r2q1rk1/1p1b2b1/p4p2/2p3B1/7Q/3P1N2/PPP3PP/R4RK1 b - - 0 17",
+      "solution": [
+        "fxg5",
+        "Nxg5",
+        "Bd4+",
+        "Kh1",
+        "Qe7"
+      ],
+      "gameUrl": "https://lichess.org/R5JMhxlw/black#33",
+      "white": "billboshwaggins",
+      "black": "Multichaos88",
+      "wRating": 1746,
+      "bRating": 1771,
+      "id": 1644
     }
   ];
 }
