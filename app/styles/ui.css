@@ -266,3 +266,37 @@ html:has(.cg-dialog[open]) {
     display: none !important;
   }
 }
+
+/* ---------- Chessclues card (components/Modal/Modal.tsx) ---------- */
+
+/* Chessclues' own blue, so it reads as a different game, not more settings. */
+.cg-clues {
+  --clues: 54 91 189;
+  --clues-ink: #fff;
+  color: inherit;
+  background: rgb(var(--clues) / 0.07);
+  border: 1px solid rgb(var(--clues) / 0.22);
+}
+
+[data-theme='lichess-dark'] .cg-clues {
+  --clues: 157 179 242;
+  --clues-ink: #0f141c;
+}
+
+.cg-clues:hover {
+  background: rgb(var(--clues) / 0.13);
+}
+
+.cg-clues:focus-visible {
+  outline: 2px solid rgb(var(--clues));
+  outline-offset: 3px;
+}
+
+.cg-clues-accent {
+  color: rgb(var(--clues));
+}
+
+.cg-clues-pill {
+  background: rgb(var(--clues));
+  color: var(--clues-ink);
+}

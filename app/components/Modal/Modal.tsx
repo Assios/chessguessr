@@ -80,6 +80,70 @@ const GameDetails = ({
   </p>
 );
 
+const CluesBoard = () => (
+  <svg
+    viewBox="0 0 30 30"
+    className="h-12 w-12 shrink-0 rounded-md"
+    aria-hidden="true"
+  >
+    {[0, 1, 2].flatMap((row) =>
+      [0, 1, 2].map((col) => (
+        <rect
+          key={`${row}${col}`}
+          x={col * 10}
+          y={row * 10}
+          width="10"
+          height="10"
+          fill={(row + col) % 2 ? '#91a9cc' : '#e2eaf6'}
+        />
+      ))
+    )}
+    {[
+      [5, 5, '2'],
+      [25, 15, '8'],
+      [15, 25, '3'],
+    ].map(([x, y, n]) => (
+      <text
+        key={n}
+        x={x}
+        y={y}
+        dy="0.35em"
+        textAnchor="middle"
+        fontSize="7.5"
+        fontWeight="700"
+        fill="#1a2030"
+      >
+        {n}
+      </text>
+    ))}
+  </svg>
+);
+
+const ChesscluesCard = () => (
+  <a
+    href="https://chessclues.com/?utm_source=chessguessr&utm_medium=referral&utm_content=result_sheet"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="cg-clues mt-5 flex items-center gap-3 rounded-lg p-3"
+  >
+    <CluesBoard />
+    <span className="min-w-0 flex-1 text-sm sm:text-base">
+      <span className="flex items-center gap-2 font-semibold">
+        Chessclues
+        <span className="cg-clues-pill rounded-full px-2 py-0.5 text-xs font-bold uppercase leading-none tracking-wide">
+          New
+        </span>
+      </span>
+      <span className="block opacity-80">
+        A daily logic puzzle: find the hidden chess pieces from how many squares they attack.
+      </span>
+    </span>
+    <span className="cg-clues-accent shrink-0 text-sm font-semibold sm:text-base">
+      Play <span aria-hidden="true">→</span>
+    </span>
+  </a>
+);
+
 interface ModalProps {
   showModal: boolean;
   setShowModal: (show: boolean) => void;
@@ -216,6 +280,7 @@ export default function Modal({
               </span>
             </p>
           )}
+          <ChesscluesCard />
           {accountState.loaded && !accountState.account && (
             <div className="mt-5 rounded-lg bg-base-content/5 p-3">
               <p className="mb-3 text-sm sm:text-base">
