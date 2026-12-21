@@ -19550,6 +19550,96 @@ export async function getGames(): Promise<Array<GameType>> {
       "wRating": 1746,
       "bRating": 1771,
       "id": 1644
+    },
+    {
+      "date": "2026-12-22",
+      "fen": "2r3k1/pp1b2bp/3p2p1/3PpP1n/1qr5/2N1B1PP/PP2QPBK/1RR5 b - - 0 20",
+      "solution": [
+        "Bxf5",
+        "Ra1",
+        "Nf4",
+        "gxf4",
+        "exf4"
+      ],
+      "gameUrl": "https://lichess.org/study/gIQYxy2h/yTm6ibUU#39",
+      "white": "Mikhail Botvinnik",
+      "black": "Mikhail Tal",
+      "event": "1960 World Championship, Game 6",
+      "wRating": null,
+      "bRating": null,
+      "id": 1645
+    },
+    {
+      "date": "2026-12-23",
+      "fen": "2rq1rk1/pb1n1ppN/4p3/1pb5/3P1Pn1/P1N5/1PQ1B1PP/R1B2RK1 b - - 2 16",
+      "solution": [
+        "Nde5",
+        "Bxg4",
+        "Bxd4+",
+        "Kh1",
+        "Nxg4"
+      ],
+      "gameUrl": "https://lichess.org/study/DVnImroL/38Us6FY0#31",
+      "white": "Levon Aronian",
+      "black": "Viswanathan Anand",
+      "event": "2013 Tata Steel Masters",
+      "wRating": 2802,
+      "bRating": 2772,
+      "id": 1646
+    },
+    {
+      "date": "2026-12-24",
+      "fen": "r3r1k1/pp3pbp/1Bp3p1/8/2bP4/Q1n2N2/P4PPP/3R2KR b - - 1 19",
+      "solution": [
+        "Ne2+",
+        "Kf1",
+        "Nxd4+",
+        "Kg1",
+        "Ne2+"
+      ],
+      "gameUrl": "https://lichess.org/study/sH8gkUuq/UCcJEA34#37",
+      "white": "Donald Byrne",
+      "black": "Bobby Fischer",
+      "event": "Game of the Century, 1956",
+      "wRating": null,
+      "bRating": null,
+      "id": 1647
+    },
+    {
+      "date": "2026-12-25",
+      "fen": "1r1q1r2/pbpnbpk1/1p2p1p1/6P1/3PBQP1/5N2/PPP2P2/2KR3R w - - 3 18",
+      "solution": [
+        "Rh7+",
+        "Kxh7",
+        "Qh2+",
+        "Kg8",
+        "Rh1"
+      ],
+      "gameUrl": "https://lichess.org/study/yHGhQPED/pbmMxGDf#34",
+      "white": "Judit Polgár",
+      "black": "Ferenc Berkes",
+      "event": "2003 Hunguest Hotels tournament",
+      "wRating": 2715,
+      "bRating": 2578,
+      "id": 1648
+    },
+    {
+      "date": "2026-12-26",
+      "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 2 47",
+      "solution": [
+        "Bh3",
+        "gxh3",
+        "Kf5",
+        "Kf2",
+        "Ke4"
+      ],
+      "gameUrl": "https://lichess.org/study/U8U0Hb2d/4RC2dpWY#93",
+      "white": "Veselin Topalov",
+      "black": "Alexei Shirov",
+      "event": "1998 Linares tournament",
+      "wRating": 2740,
+      "bRating": 2710,
+      "id": 1649
     }
   ];
 }
