@@ -8,6 +8,7 @@ import { json, redirect } from "@remix-run/node";
 import dayjs from "dayjs";
 import { useCatch, useLoaderData, useOutletContext } from "@remix-run/react";
 import { getGames } from "~/models/game.server";
+import { isAdmin } from "~/server/admin.server";
 import { useEffect } from "react";
 import type { CatchBoundaryComponent } from "@remix-run/react/routeModules";
 import type { OutletContextType } from "~/utils/types";
@@ -65,8 +66,6 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => {
 };
 
 export const loader: LoaderFunction = async ({ params, request }) => {
-  const url = new URL(request.url);
-  const dates = url.searchParams.get("dates");
   const d = new Date().toISOString().split("T")[0];
 
   const games = await getGames();
@@ -82,26 +81,31 @@ export const loader: LoaderFunction = async ({ params, request }) => {
 
   if (currentGame.date === d) {
     return redirect("/");
-  } else if (currentGame.date > d && dates !== "all") {
-    throw new Response("Not Found", {
-      status: 404,
-      statusText: `Game with ID ${params.slug} could not be found. Are you sure this is the correct URL?`,
-    });
   }
 
-  if (currentGame.date < d) {
+  if (currentGame.date > d) {
+    if (!(await isAdmin(request))) {
+      throw new Response("Not Found", {
+        status: 404,
+        statusText: `Game with ID ${params.slug} could not be found. Are you sure this is the correct URL?`,
+        headers: { "Cache-Control": "private, no-store" },
+      });
+    }
     return json(
       { game: currentGame },
-      {
-        headers: {
-          "Cache-Control":
-            "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
-        },
-      }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
   }
 
-  return json({ game: currentGame });
+  return json(
+    { game: currentGame },
+    {
+      headers: {
+        "Cache-Control":
+          "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+      },
+    }
+  );
 };
 
 export default function Index() {

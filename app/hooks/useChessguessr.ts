@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { arraysEqual } from "../utils/utils";
+import { arraysEqual, utcDate } from "../utils/utils";
 import * as ChessJS from "chess.js";
 import toast from "react-hot-toast";
 import { useLocalStorage } from "./useLocalStorage";
@@ -269,7 +269,10 @@ const useChessguessr = (game: GameType, shouldUpdateStats: boolean) => {
       setPosition(new Chess(game.fen) as unknown as ChessInstance);
     }
 
-    if (currentGameStatus !== GameStatus.IN_PROGRESS) {
+    if (
+      currentGameStatus !== GameStatus.IN_PROGRESS &&
+      game.date <= utcDate()
+    ) {
       recordResult(
         game.date,
         historyEntry(newGuesses, currentGameStatus, !shouldUpdateStats)

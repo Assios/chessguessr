@@ -1,10 +1,15 @@
 import { json } from "@remix-run/node";
-import type { LoaderFunction, MetaFunction } from "@remix-run/node";
+import type {
+  HeadersFunction,
+  LoaderFunction,
+  MetaFunction,
+} from "@remix-run/node";
 import { Link, useLoaderData, useOutletContext } from "@remix-run/react";
 import { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import advancedFormat from "dayjs/plugin/advancedFormat";
 import { getGames } from "~/models/game.server";
+import { isAdmin } from "~/server/admin.server";
 import type { GameType, OutletContextType } from "~/utils/types";
 import { readHistory } from "~/utils/history";
 import type { HistoryEntry } from "~/utils/history";
@@ -23,14 +28,14 @@ type ArchiveGame = Pick<
   "id" | "date" | "fen" | "white" | "black" | "wAka" | "bAka" | "event"
 >;
 
-export const loader: LoaderFunction = async () => {
+export const loader: LoaderFunction = async ({ request }) => {
   const d = new Date().toISOString().split("T")[0];
 
-  const games = await getGames();
+  const [games, admin] = await Promise.all([getGames(), isAdmin(request)]);
 
   // Only what the cards need: no solutions, newest first.
   const previousGames: ArchiveGame[] = games
-    .filter((game) => game.date <= d)
+    .filter((game) => admin || game.date <= d)
     .map(({ id, date, fen, white, black, wAka, bAka, event }) => ({
       id,
       date,
@@ -43,7 +48,17 @@ export const loader: LoaderFunction = async () => {
     }))
     .reverse();
 
-  return json({ games: previousGames });
+  return json(
+    { games: previousGames, today: d },
+    admin ? { headers: { "Cache-Control": "private, no-store" } } : undefined
+  );
+};
+
+export const headers: HeadersFunction = ({ loaderHeaders }) => {
+  const headers: Record<string, string> = {};
+  const cacheControl = loaderHeaders.get("Cache-Control");
+  if (cacheControl) headers["Cache-Control"] = cacheControl;
+  return headers;
 };
 
 const ResultBadge = ({ entry }: { entry?: HistoryEntry }) => {
@@ -59,7 +74,10 @@ export default function Archive() {
   const { showTutorial, setShowTutorial, setShowNavbarStats } =
     useOutletContext<OutletContextType>();
 
-  const { games } = useLoaderData<{ games: ArchiveGame[] }>();
+  const { games, today } = useLoaderData<{
+    games: ArchiveGame[];
+    today: string;
+  }>();
 
   // Read after mount: the server has no access to the player's history.
   const [history, setHistory] = useState<Record<string, HistoryEntry>>({});
@@ -164,7 +182,7 @@ export default function Archive() {
         </div>
 
         <div className="p-12 margin-auto grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {filteredGames.map((game, i) => {
+          {filteredGames.map((game) => {
             return (
               <div key={game.id} className="card lg:w-96 border-2 bg-base-100 shadow-xl mb-6">
                 <figure>
@@ -180,8 +198,11 @@ export default function Archive() {
                   />
                 </figure>
                 <div className="card-body">
-                  {!isFiltering && i === 0 && (
+                  {game.date === today && (
                     <div className="badge badge-accent">TODAY'S</div>
+                  )}
+                  {game.date > today && (
+                    <div className="badge badge-warning">UPCOMING</div>
                   )}
                   <h2 className="card-title">
                     {game.white} – {game.black}
