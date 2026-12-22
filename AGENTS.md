@@ -63,7 +63,7 @@ files in `app/styles/` instead. `api/` is Remix build output and ignored, except
 - `app/routes/index.tsx`: today's puzzle (date chosen on the server in **UTC**).
 - `app/routes/games/index.tsx`: the archive (all past puzzles).
 - `app/routes/games/$slug.tsx`: one archive puzzle. Today's id redirects to `/`.
-  Future ids 404, except with `?dates=all`.
+  Future ids 404, except for the admin, who also sees them in the archive.
 - `app/routes/api/daily/index.tsx`: public JSON API, documented in README.
   External consumers may depend on its shape.
 - `app/routes/sitemap[.]xml.tsx`, `robots[.]txt.tsx`, `privacy.tsx`.

@@ -13,11 +13,15 @@ const ADMIN_IDENTITY = 'identities/lichess:assios';
 const notFound = () =>
   new Response('Not Found', { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
 
-export const requireAdmin = async (request: Request) => {
+export const isAdmin = async (request: Request) => {
   const uid = await getUserId(request);
-  if (!uid) throw notFound();
+  if (!uid) return false;
   const identity = await getDoc<{ uid: string }>(ADMIN_IDENTITY);
-  if (!identity || identity.uid !== uid) throw notFound();
+  return !!identity && identity.uid === uid;
+};
+
+export const requireAdmin = async (request: Request) => {
+  if (!(await isAdmin(request))) throw notFound();
 };
 
 const DAY = 86400000;
