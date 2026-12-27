@@ -13,6 +13,9 @@ export default function handleRequest(
   );
 
   responseHeaders.set('Content-Type', 'text/html');
+  // Never inside another site's frame: stats would be stored apart from
+  // chessguessr.com and players would look signed out. Directories open a new tab instead.
+  responseHeaders.set('Content-Security-Policy', "frame-ancestors 'self'");
 
   return new Response('<!DOCTYPE html>' + markup, {
     status: responseStatusCode,
