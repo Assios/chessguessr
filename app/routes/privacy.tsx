@@ -16,7 +16,7 @@ export default function Privacy() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold mb-2">Privacy Policy</h1>
-      <p className="mb-6 text-sm opacity-70">Last updated December 6, 2026</p>
+      <p className="mb-6 text-sm opacity-70">Last updated December 27, 2026</p>
 
       <div className="space-y-6">
         <Section title="Playing without an account">
@@ -96,6 +96,10 @@ export default function Privacy() {
             <li>
               The Buy Me a Coffee button is loaded from Buy Me a Coffee's
               servers.
+            </li>
+            <li>
+              The Alldle badge at the bottom of each page is loaded from
+              Alldle's servers.
             </li>
           </ul>
         </Section>
