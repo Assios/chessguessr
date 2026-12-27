@@ -222,6 +222,7 @@ export const meta: MetaFunction = ({ location }) => ({
   "twitter:image": `${CANONICAL_ORIGIN}/og-image.png`,
   "twitter:card": "summary_large_image",
   "twitter:site": "@chessguessr",
+  "alldle-verify": "73oQuT5sNm9zKHvR9gJpUPoUK51tb1q7",
   viewport: "width=device-width,initial-scale=1",
 });
 
