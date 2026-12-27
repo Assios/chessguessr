@@ -3,7 +3,7 @@ import { Link } from '@remix-run/react';
 export const Footer = () => {
   return (
     <footer className="footer p-4 bg-primary text-primary-content">
-      <div className="flex w-full items-center justify-between">
+      <div className="flex w-full flex-wrap sm:flex-nowrap items-center justify-between">
         {/* Left: Privacy + Credit + Support */}
         <div className="flex items-center gap-1 sm:gap-2 text-xs">
           <Link to="/privacy" className="py-3 sm:py-0 opacity-60 hover:opacity-100">
@@ -84,8 +84,25 @@ export const Footer = () => {
           </a>
         </div>
 
-        {/* Right: Empty for balance */}
-        <div className="hidden sm:block w-40" />
+        {/* Right: Alldle badge. Own row on phones; wider than the badge on
+            desktop to clear the floating Buy Me a Coffee button. */}
+        <div className="flex w-full justify-center pt-1 sm:w-44 sm:justify-start sm:pt-0">
+          <a
+            href="https://www.alldle.net/game/chessguessr?ref=badge"
+            target="_blank"
+            rel="noopener"
+            aria-label="Play on Alldle"
+            className="opacity-80 hover:opacity-100"
+          >
+            <img
+              src="https://www.alldle.net/badge.svg?g=d2fem9a0zdh10j1nd0y1xwuz&variant=dark&size=compact&content=text"
+              alt="Play on Alldle"
+              width="90"
+              height="24"
+              loading="lazy"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
