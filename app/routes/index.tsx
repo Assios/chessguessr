@@ -1,4 +1,5 @@
 import { Chessguessr } from "../components/Chessguessr";
+import { Message } from "~/components/Message";
 import type {
   HeadersFunction,
   LoaderFunction,
@@ -7,7 +8,6 @@ import type {
 import { json } from "@remix-run/node";
 import { useLoaderData, useOutletContext } from "@remix-run/react";
 import { getGames } from "~/models/game.server";
-import { useEffect } from "react";
 import type { OutletContextType } from "~/utils/types";
 import type { CatchBoundaryComponent } from "@remix-run/react/routeModules";
 import { midnightUtcTomorrow } from "~/utils/utils";
@@ -66,69 +66,35 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => {
   return headers;
 };
 
-export const CatchBoundary: CatchBoundaryComponent = () => {
-  return (
-    <div className="mt-10 mb-20 content-center lg:mb-0">
-      <div className="flex flex-row justify-center">
-        <h1 className="text-center text-4xl mb-8 font-semibold">
-          No puzzle today (yet!)
-        </h1>
-      </div>
-      <p className="max-w-prose m-auto text-center text-lg">
-        It looks like today's puzzle hasn't been added yet. Please{" "}
-        <a
-          className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-          href="https://lichess.org/inbox/Assios"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          message Assios on Lichess
-        </a>{" "}
-        to let me know!
-      </p>
-      <p className="max-w-prose m-auto text-center text-lg mt-4">
-        In the meantime, you can play previous puzzles in the{" "}
-        <a
-          className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-          href="/games"
-        >
-          archive
-        </a>
-        .
-      </p>
-    </div>
-  );
-};
+export const CatchBoundary: CatchBoundaryComponent = () => (
+  <Message title="No puzzle today (yet!)" today={false}>
+    Today's puzzle hasn't been added yet. Please{" "}
+    <a
+      className="link"
+      href="https://lichess.org/inbox/Assios"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      message Assios on Lichess
+    </a>{" "}
+    to let me know!
+  </Message>
+);
 
 export default function Index() {
   const { game } = useLoaderData();
-
-  const {
-    showModal,
-    setShowModal,
-    showTutorial,
-    setShowTutorial,
-    setShowNavbarStats,
-  } = useOutletContext<OutletContextType>();
-
-  useEffect(() => {
-    setShowNavbarStats(true);
-  });
+  const { showModal, setShowModal } = useOutletContext<OutletContextType>();
 
   return (
-    <div>
-      <div className="mb-8">
-        {game && (
-          <Chessguessr
-            showModal={showModal}
-            setShowModal={setShowModal}
-            showTutorial={showTutorial}
-            setShowTutorial={setShowTutorial}
-            game={game}
-            shouldUpdateStats={true}
-          />
-        )}
-      </div>
+    <div className="mb-8">
+      {game && (
+        <Chessguessr
+          showModal={showModal}
+          setShowModal={setShowModal}
+          game={game}
+          shouldUpdateStats={true}
+        />
+      )}
     </div>
   );
 }

@@ -16,7 +16,10 @@ contracts.
   `ErrorBoundary`, `useCatch`, object-style `meta`. React **17** (`hydrate`).
 - TypeScript (`strict`), path alias `~/*` → `app/*`.
 - Tailwind 3 + daisyUI 2. Themes: `corporate` (light, default) and
-  `lichess-dark`, toggled by `theme-change` loaded from jsDelivr.
+  `lichess-dark`, both defined in `tailwind.config.js` and toggled in
+  `Navbar.tsx`. The interface is neutral so that only the board and the tiles
+  carry colour: `btn-primary` for the one main action, `btn-secondary` for the
+  rest, `bg-base-200` for the navbar and footer, `accent` for chess titles.
 - `chessground` 8 for the board, `chess.js` 0.12 for move legality/SAN.
   `chess.js` is declared as `any` in `app/declarations.d.ts`; the minimal types
   used are in `app/utils/types.ts`.
@@ -61,7 +64,9 @@ files in `app/styles/` instead. `api/` is Remix build output and ignored, except
 - `app/root.tsx`: document shell, meta/JSON-LD, theme bootstrapping, navbar/footer,
   Plausible, and the Outlet context (modal/tutorial state, `trackEvent`).
 - `app/routes/index.tsx`: today's puzzle (date chosen on the server in **UTC**).
-- `app/routes/games/index.tsx`: the archive (all past puzzles).
+- `app/routes/games/index.tsx`: the archive (all past puzzles), 24 at a time.
+  Search and depth go into the URL when a puzzle is opened, so Back restores
+  them. `BoardThumbnail.tsx` draws the previews with chessground's CSS.
 - `app/routes/games/$slug.tsx`: one archive puzzle. Today's id redirects to `/`.
   Future ids 404, except for the admin, who also sees them in the archive.
 - `app/routes/api/daily/index.tsx`: public JSON API, documented in README.
@@ -145,9 +150,10 @@ Signing out or deleting an account never touches localStorage.
   UTC but doesn't reload the puzzle when it hits zero.
 - The full solution ships to the client in loader data. Fine for anonymous play,
   but anything competitive (leaderboards) must verify server-side.
-- In `lichess-dark`, daisyUI's `base-200`/`base-300` are darker than the
-  page (`base-100`), so cards or bars on them disappear inside a dialog. For
-  raised surfaces use `bg-base-content/5` or `/10`, which work in both themes.
+- For raised surfaces use `bg-base-content/5` or `/10`, which work in both
+  themes, also inside dialogs.
+- The Help dialog is mounted once in `root.tsx`. The navbar's Statistics button
+  only shows when a route's loader data has a `game`.
 - Local development needs `FIREBASE_SERVICE_ACCOUNT` (base64 service-account
   JSON) and `SESSION_SECRET` in `.env`; they are also set in Vercel. It talks
   to production Firestore: finishing the daily puzzle on localhost increments

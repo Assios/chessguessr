@@ -2,28 +2,28 @@ import { Link } from '@remix-run/react';
 
 export const Footer = () => {
   return (
-    <footer className="footer p-4 bg-primary text-primary-content">
+    <footer className="footer p-4 border-t border-base-content/10 bg-base-200 text-base-content">
       <div className="flex w-full items-center justify-between">
         {/* Left: Privacy + Credit + Support */}
         <div className="flex items-center gap-1 sm:gap-2 text-xs">
-          <Link to="/privacy" className="py-3 sm:py-0 opacity-60 hover:opacity-100">
+          <Link to="/privacy" className="py-3 sm:py-0 opacity-80 hover:opacity-100">
             Privacy
           </Link>
-          <span className="opacity-60">·</span>
+          <span className="opacity-60" aria-hidden="true">·</span>
           <a
             href="https://assios.no"
             target="_blank"
             rel="noopener noreferrer"
-            className="py-3 sm:py-0 opacity-60 hover:opacity-100"
+            className="py-3 sm:py-0 opacity-80 hover:opacity-100"
           >
             By Assios
           </a>
-          <span className="opacity-60">·</span>
+          <span className="opacity-60" aria-hidden="true">·</span>
           <a
             href="https://www.buymeacoffee.com/assios"
             target="_blank"
             rel="noopener noreferrer"
-            className="py-3 sm:py-0 opacity-60 hover:opacity-100"
+            className="py-3 sm:py-0 opacity-80 hover:opacity-100"
           >
             Support ☕
           </a>

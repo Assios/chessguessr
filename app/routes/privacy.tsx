@@ -1,4 +1,5 @@
 import type { MetaFunction } from '@remix-run/node';
+import { Link } from '@remix-run/react';
 import type { ReactNode } from 'react';
 
 export const meta: MetaFunction = () => ({
@@ -63,7 +64,11 @@ export default function Privacy() {
 
         <Section title="Your rights">
           <p>
-            From the account menu you can download all the data stored about
+            On your{' '}
+            <Link to="/profile" className="link">
+              profile
+            </Link>{' '}
+            you can download all the data stored about
             you, or delete your account. Deleting it removes your account data
             at once; results stored in your browser stay there until you clear
             them. You can also contact us to access, correct or delete your
@@ -107,7 +112,7 @@ export default function Privacy() {
         <Section title="Contact">
           <p>
             If you have questions about this Privacy Policy, contact us at{' '}
-            <a href="mailto:mail@chessguessr.com" className="underline">
+            <a href="mailto:mail@chessguessr.com" className="link">
               mail@chessguessr.com
             </a>
             .

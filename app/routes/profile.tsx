@@ -1,11 +1,12 @@
 import { json } from '@remix-run/node';
 import type { HeadersFunction, LoaderFunction, MetaFunction } from '@remix-run/node';
 import { Link, useLoaderData, useNavigate, useOutletContext } from '@remix-run/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { SignInButtons } from '~/components/Account';
 import ResultCalendar from '~/components/ResultCalendar';
 import Distribution from '~/components/Modal/Distribution';
+import { ResultLabel } from '~/components/ResultLabel';
 import StatsCards from '~/components/Modal/StatsCards';
 import { getGames } from '~/models/game.server';
 import type { HistoryEntry } from '~/utils/history';
@@ -30,7 +31,8 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => ({
 });
 
 const DAY = 24 * 60 * 60 * 1000;
-const PAGE = 20;
+const FIRST_PAGE = 5;
+const PAGE = 40;
 
 // Puzzle ids are consecutive days from the first puzzle.
 const puzzleId = (firstDate: string, date: string) =>
@@ -92,11 +94,7 @@ const GameRow = ({
           {entry.a ? ' · from the archive' : ''}
         </div>
       </div>
-      <div
-        className={`badge shrink-0 ${entry.s === 'W' ? 'badge-success' : 'badge-ghost'}`}
-      >
-        {entry.s === 'W' ? `${entry.t}/5` : 'X/5'}
-      </div>
+      <ResultLabel entry={entry} />
     </Link>
   </li>
 );
@@ -110,15 +108,11 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 
 export default function Profile() {
   const { firstDate } = useLoaderData<{ firstDate: string }>();
-  const { accountState, setAccount, setShowNavbarStats, canImport, showImport, trackEvent } =
+  const { accountState, setAccount, canImport, showImport, trackEvent } =
     useOutletContext<OutletContextType>();
   const { loaded, account, providers } = accountState;
   const navigate = useNavigate();
-  const [shown, setShown] = useState(PAGE);
-
-  useEffect(() => {
-    setShowNavbarStats(false);
-  }, [setShowNavbarStats]);
+  const [shown, setShown] = useState(FIRST_PAGE);
 
   if (!loaded) {
     return <div className="mx-auto max-w-2xl px-4 py-8" aria-busy="true" />;
@@ -192,7 +186,7 @@ export default function Profile() {
         </div>
       )}
 
-      <Section title="Statistics">
+      <Section title="Daily statistics">
         {account.stats?.gamesPlayed ? (
           <>
             <StatsCards playerStats={account.stats} bestStreak={account.bestStreak} />
@@ -226,8 +220,8 @@ export default function Profile() {
             {shown < dates.length && (
               <button
                 type="button"
-                className="btn btn-outline btn-sm mt-3 normal-case"
-                onClick={() => setShown((n) => n + PAGE * 2)}
+                className="btn btn-secondary btn-sm mt-3 normal-case"
+                onClick={() => setShown((n) => n + PAGE)}
               >
                 Show more ({dates.length - shown} left)
               </button>
@@ -254,11 +248,11 @@ export default function Profile() {
         )}
         <form method="post" action="/auth/logout">
           <input type="hidden" name="returnTo" value="/" />
-          <button type="submit" className="btn btn-outline normal-case">
+          <button type="submit" className="btn btn-secondary normal-case">
             Sign out
           </button>
         </form>
-        <p className="mt-6 text-sm opacity-70">
+        <p className="mt-6 text-sm">
           <a className="link" href="/api/account" download>
             Download my data
           </a>
