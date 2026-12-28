@@ -1,5 +1,11 @@
 /* ---------- Buttons ---------- */
 
+/* The default rings use the button's own colour, too close to the page. */
+.btn-secondary:focus-visible,
+.input:focus {
+  outline-color: hsl(var(--bc));
+}
+
 /* daisyUI's disabled buttons all but disappear in the dark theme. */
 .btn[disabled] {
   background: hsl(var(--bc) / 0.08);

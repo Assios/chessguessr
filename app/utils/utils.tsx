@@ -91,6 +91,17 @@ export const guessifySolution = (game: GameType) => {
   }));
 };
 
+// Enter and Space belong to a focused button or link, and no game key should
+// act behind an open dialog.
+const isGameKey = (event: KeyboardEvent) => {
+  const taken = ["Enter", " "].includes(event.key)
+    ? "button, a, input, dialog"
+    : "input, dialog";
+  return !(event.target instanceof Element && event.target.closest(taken));
+};
+
+const hotkeyOptions = { filter: isGameKey, filterPreventDefault: false };
+
 // We re-export useHotkeys with preventDefault on the handler
 export const useHotkeys = (
   key: string,
@@ -103,6 +114,7 @@ export const useHotkeys = (
       e.preventDefault();
       callback();
     },
+    hotkeyOptions,
     deps
   );
 };

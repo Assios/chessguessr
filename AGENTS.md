@@ -65,7 +65,7 @@ files in `app/styles/` instead. `api/` is Remix build output and ignored, except
   Plausible, and the Outlet context (modal/tutorial state, `trackEvent`).
 - `app/routes/index.tsx`: today's puzzle (date chosen on the server in **UTC**).
 - `app/routes/games/index.tsx`: the archive (all past puzzles), 24 at a time.
-  Search and depth go into the URL when a puzzle is opened, so Back restores
+  The URL holds the search and the depth (`?q=`, `?n=`), so Back restores
   them. `BoardThumbnail.tsx` draws the previews with chessground's CSS.
 - `app/routes/games/$slug.tsx`: one archive puzzle. Today's id redirects to `/`.
   Future ids 404, except for the admin, who also sees them in the archive.

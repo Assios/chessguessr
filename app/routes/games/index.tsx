@@ -1,4 +1,5 @@
 import { json } from "@remix-run/node";
+import type { ShouldRevalidateFunction } from "@remix-run/react";
 import type {
   HeadersFunction,
   LoaderFunction,
@@ -7,6 +8,7 @@ import type {
 import {
   Link,
   useLoaderData,
+  useLocation,
   useOutletContext,
   useSearchParams,
 } from "@remix-run/react";
@@ -64,8 +66,27 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => {
   return headers;
 };
 
+// The search and "Show more" only change the query string, and the page
+// already has every puzzle.
+export const shouldRevalidate: ShouldRevalidateFunction = ({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}) => currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate;
+
 // Fills whole rows in the 2, 3 and 4 column grids.
 const PAGE = 24;
+
+const depth = (params: URLSearchParams) =>
+  Math.max(PAGE, Number(params.get("n")) || 0);
+
+const viewUrl = (search: string, shown = PAGE) => {
+  const params = new URLSearchParams();
+  if (search.trim()) params.set("q", search.trim());
+  if (shown > PAGE) params.set("n", String(shown));
+  const query = params.toString();
+  return query ? `/games?${query}` : "/games";
+};
 
 const GameCard = ({
   game,
@@ -77,6 +98,9 @@ const GameCard = ({
   entry?: HistoryEntry;
 }) => {
   const date = dayjs(game.date).format("MMM D, YYYY");
+  const detail =
+    game.event ||
+    ((game.wAka || game.bAka) && `${game.white} – ${game.black}`);
 
   return (
     <Link
@@ -97,9 +121,9 @@ const GameCard = ({
       <h2 className="break-words font-semibold leading-snug group-hover:underline">
         {game.wAka || game.white} – {game.bAka || game.black}
       </h2>
-      {game.event && (
+      {detail && (
         <p className="mt-0.5 break-words text-sm leading-snug opacity-70">
-          {game.event}
+          {detail}
         </p>
       )}
     </Link>
@@ -122,27 +146,24 @@ export default function Archive() {
     setHistory(readHistory());
   }, [accountState]);
 
+  // The URL holds the search and the depth, so Back restores them.
+  const { key } = useLocation();
   const [search, setSearch] = useState(params.get("q") ?? "");
-  const [shown, setShown] = useState(
-    Math.max(PAGE, Number(params.get("n")) || 0)
-  );
+  const [shown, setShown] = useState(depth(params));
+
+  useEffect(() => {
+    setSearch(params.get("q") ?? "");
+    setShown(depth(params));
+  }, [key]);
 
   const updateSearch = (value: string) => {
     setSearch(value);
     setShown(PAGE);
-  };
-
-  // Keeps the search and the number of loaded puzzles for the Back button.
-  const rememberView = () => {
-    const view = new URLSearchParams();
-    if (search.trim()) view.set("q", search.trim());
-    if (shown > PAGE) view.set("n", String(shown));
-    const query = view.toString();
-    window.history.replaceState(
-      window.history.state,
-      "",
-      window.location.pathname + (query && `?${query}`)
-    );
+    try {
+      window.history.replaceState(window.history.state, "", viewUrl(value));
+    } catch {
+      // Safari limits how often this can be called.
+    }
   };
 
   const filteredGames = useMemo(() => {
@@ -164,7 +185,7 @@ export default function Archive() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">Archive</h1>
+      <h1 className="text-2xl font-bold">Chessguessr archive</h1>
       <p className="mt-1">
         Play any past puzzle. Only{" "}
         <Link className="link" to="/">
@@ -178,7 +199,7 @@ export default function Archive() {
           type="text"
           aria-label="Search by player or event"
           placeholder="Search by player or event"
-          className="input input-bordered w-full pr-12"
+          className="input input-bordered w-full pr-12 placeholder:text-base-content/60"
           value={search}
           onChange={(e) => updateSearch(e.target.value)}
         />
@@ -212,7 +233,6 @@ export default function Archive() {
 
       <div
         className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-8"
-        onClickCapture={rememberView}
       >
         {filteredGames.slice(0, shown).map((game) => (
           <GameCard
@@ -226,13 +246,14 @@ export default function Archive() {
 
       {shown < filteredGames.length && (
         <div className="mt-8 text-center">
-          <button
-            type="button"
+          <Link
             className="btn btn-secondary"
-            onClick={() => setShown((n) => n + PAGE)}
+            to={viewUrl(search, shown + PAGE)}
+            replace
+            preventScrollReset
           >
             Show more
-          </button>
+          </Link>
         </div>
       )}
     </div>

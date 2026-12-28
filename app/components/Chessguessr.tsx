@@ -7,6 +7,7 @@ import Modal from './Modal/Modal';
 import { GameStatus } from '~/utils/types';
 import type { GameType } from '~/utils/types';
 import Countdown from 'react-countdown';
+import toast from 'react-hot-toast';
 import {
   countdownRenderer,
   midnightUtcTomorrow,
@@ -94,16 +95,15 @@ export const Chessguessr = ({
   const redo = () => {
     if (!isOver) goForwards();
   };
-  const submitOrShowResult = () => {
-    if (isOver) setShowModal(true);
-    else submit();
+  const submitWithKey = () => {
+    if (!isOver) submit();
   };
 
   useHotkeys('Backspace', undo, [currentGuess, fenHistory, isOver]);
   useHotkeys('Left', undo, [currentGuess, fenHistory, isOver]);
   useHotkeys('Right', redo, [currentGuess, fenHistory, isOver]);
-  useHotkeys('Enter', submitOrShowResult, [currentGuess, isOver]);
-  useHotkeys('Space', submitOrShowResult, [currentGuess, isOver]);
+  useHotkeys('Enter', submitWithKey, [currentGuess, isOver]);
+  useHotkeys('Space', submitWithKey, [currentGuess, isOver]);
 
   return (
     <>
@@ -161,7 +161,17 @@ export const Chessguessr = ({
           </div>
         </header>
 
-        <div className="cg-game-board" style={{ touchAction: 'manipulation' }}>
+        <div
+          className="cg-game-board"
+          style={{ touchAction: 'manipulation' }}
+          onPointerDownCapture={() => {
+            // The board keeps focus where it was, so after a click on Undo,
+            // Enter would undo again instead of submitting.
+            if (document.activeElement instanceof HTMLElement) {
+              document.activeElement.blur();
+            }
+          }}
+        >
           {position && (
             <ChessgroundBoard
               fen={position.fen()}
@@ -234,10 +244,14 @@ export const Chessguessr = ({
         <div className="cg-game-link">
           <button
             type="button"
-            className="btn btn-ghost btn-sm font-normal"
-            onClick={() => copy(gameLink)}
+            className="btn btn-ghost font-normal"
+            onClick={async () => {
+              if (!(await copy(gameLink))) toast(gameLink, { duration: 8000 });
+            }}
           >
-            {linkValue ? 'Link copied' : 'Copy puzzle link'}
+            <span aria-live="polite">
+              {linkValue ? 'Link copied' : 'Copy puzzle link'}
+            </span>
           </button>
         </div>
       </div>

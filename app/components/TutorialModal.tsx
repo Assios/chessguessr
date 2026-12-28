@@ -63,8 +63,8 @@ export default function TutorialModal({
       </ul>
 
       <p className="mt-4 leading-relaxed">
-        Checks count: <i>Nxf7</i> and <i>Nxf7+</i> are different moves. A new
-        puzzle comes out every day at midnight UTC.
+        Moves must match exactly: <i>Nxf7</i> and <i>Nxf7+</i> are different. A
+        new puzzle comes out every day at midnight UTC.
       </p>
 
       <button

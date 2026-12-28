@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type CopiedValue = string | null;
 type CopyFn = (text: string) => Promise<boolean>; // Return success
 
 export const useCopyToClipboard = (): [CopiedValue, CopyFn] => {
   const [copiedText, setCopiedText] = useState<CopiedValue>(null);
+
+  useEffect(() => {
+    if (!copiedText) return;
+    const timer = window.setTimeout(() => setCopiedText(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copiedText]);
 
   const copy: CopyFn = async (text) => {
     if (!navigator?.clipboard) {
