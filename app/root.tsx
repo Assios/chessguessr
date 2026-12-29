@@ -12,6 +12,7 @@ import {
   ScrollRestoration,
   useCatch,
   useLocation,
+  useMatches,
 } from "@remix-run/react";
 import styles from "./tailwind.css";
 import chessgroundBase from "chessground/assets/chessground.base.css";
@@ -23,6 +24,9 @@ import ui from "./styles/ui.css";
 import { Navbar } from "./components/Navbar/Navbar";
 import toast, { Toaster } from "react-hot-toast";
 import { Footer } from "./components/Footer";
+import { Message } from "./components/Message";
+import TutorialModal from "./components/TutorialModal";
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import Plausible from "plausible-tracker";
@@ -93,8 +97,7 @@ const structuredData = {
 const jsonLd = (data: unknown) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
-// Applies the saved theme before first paint so deferring the theme-change
-// library below doesn't cause a flash of the default theme.
+// Applies the saved theme before first paint.
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='corporate'||t==='lichess-dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
 
 export const links: LinksFunction = () => [
@@ -112,95 +115,66 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: ui },
 ];
 
-export const ErrorBoundary: ErrorBoundaryComponent = ({ error }: { error: Error }) => {
-  return (
-    <html data-theme="corporate" lang="en">
-      <head>
-        <script src="https://cdn.jsdelivr.net/npm/theme-change@2.0.2/index.js" integrity="sha384-9l0HtvnB08o05/gpJ0/s/MH6b4qnQsdwaxyvtOJY/j8yiQWS1kAmsRQVMgKxcREb" crossOrigin="anonymous"></script>
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <div className="mt-10 mb-20 content-center lg:mb-0">
-        <div className="flex flex-row justify-center">
-          <h1 className="text-center text-4xl mb-8 font-semibold">
-            {error.name}
-          </h1>
-        </div>
-        <p className="max-w-prose m-auto text-center text-lg">
-          {error.message}
-        </p>
-        <p className="max-w-prose m-auto text-center text-lg">
-          If this error persists, please{" "}
-          <a
-            className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-            href="https://github.com/Assios/chessguessr/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            file an issue
-          </a>{" "}
-          on Github or{" "}
-          <a
-            className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-            href="https://lichess.org/inbox/Assios"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            contact Assios on Lichess
-          </a>
-          .
-        </p>
-        </div>
-      </body>
-    </html>
-  );
-};
+const ErrorDocument = ({ title, children }: { title: string; children: ReactNode }) => (
+  <html data-theme="corporate" lang="en">
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      <Meta />
+      <Links />
+    </head>
+    <body>
+      <div className="navbar min-h-[3.25rem] justify-center bg-neutral py-0 text-neutral-content sm:min-h-[4rem]">
+        <a className="btn btn-ghost px-2 text-base font-bold sm:text-lg md:text-xl" href="/">
+          Chessguessr
+        </a>
+      </div>
+      <Message title={title}>
+        {children}
+      </Message>
+    </body>
+  </html>
+);
+
+const ServerError = ({ text }: { text: string }) => (
+  <ErrorDocument title="Something went wrong">
+    <p>{text}</p>
+    <p>
+      If this keeps happening, please{" "}
+      <a
+        className="link"
+        href="https://github.com/Assios/chessguessr/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        file an issue on GitHub
+      </a>{" "}
+      or{" "}
+      <a
+        className="link"
+        href="https://lichess.org/inbox/Assios"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        contact Assios on Lichess
+      </a>
+      .
+    </p>
+  </ErrorDocument>
+);
+
+export const ErrorBoundary: ErrorBoundaryComponent = ({ error }: { error: Error }) => (
+  <ServerError text={error.message} />
+);
 
 export const CatchBoundary: CatchBoundaryComponent = () => {
   const caught = useCatch();
 
-  return (
-    <html data-theme="corporate" lang="en">
-      <head>
-        <script src="https://cdn.jsdelivr.net/npm/theme-change@2.0.2/index.js" integrity="sha384-9l0HtvnB08o05/gpJ0/s/MH6b4qnQsdwaxyvtOJY/j8yiQWS1kAmsRQVMgKxcREb" crossOrigin="anonymous"></script>
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        <div className="mt-10 mb-20 content-center lg:mb-0">
-        <div className="flex flex-row justify-center">
-          <h1 className="text-center text-4xl mb-8 font-semibold">
-            {caught.status}
-          </h1>
-        </div>
-        <p className="max-w-prose m-auto text-center text-lg">
-          {caught.statusText}
-        </p>
-        <p className="max-w-prose m-auto text-center text-lg">
-          If you think this is an error, you can{" "}
-          <a
-            className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-            href="https://github.com/Assios/chessguessr/issues"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            file an issue
-          </a>{" "}
-          on Github or{" "}
-          <a
-            className="underline text-blue-600 hover:text-blue-800 visited:text-purple-600"
-            href="https://lichess.org/inbox/Assios"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            contact Assios on Lichess
-          </a>
-          .
-        </p>
-        </div>
-      </body>
-    </html>
+  return caught.status === 404 ? (
+    <ErrorDocument title="Page not found">
+      There's nothing at this address.
+    </ErrorDocument>
+  ) : (
+    <ServerError text={`${caught.status} ${caught.statusText}`} />
   );
 };
 
@@ -233,7 +207,7 @@ export default function App() {
   const [showModal, setShowModal] = useState(false);
   const [tutorial, setTutorial] = useLocalStorage("cg-tutorial", false);
 
-  const [showNavbarStats, setShowNavbarStats] = useState(true);
+  const hasPuzzle = useMatches().some((match) => match.data?.game);
 
   const [wrongTheme, setWrongTheme] = useState(false);
 
@@ -242,11 +216,11 @@ export default function App() {
   const [showTutorial, setShowTutorial] = useState(false);
 
   useEffect(() => {
-    if (!tutorial) {
+    if (hasPuzzle && !tutorial) {
       setShowTutorial(true);
       setTutorial(true);
     }
-  }, []);
+  }, [hasPuzzle]);
 
   const [accountState, setAccountState] = useState<AccountState>({
     loaded: false,
@@ -331,14 +305,10 @@ export default function App() {
     !!importOffer && !importDismissed && !showModal && !showTutorial && !showAccount;
 
   const context: OutletContextType = {
-    showTutorial,
     showModal,
     setShowModal,
-    setShowTutorial,
     trackPageview,
     trackEvent,
-    showNavbarStats,
-    setShowNavbarStats,
     accountState,
     setAccount,
     setShowAccount,
@@ -377,12 +347,6 @@ export default function App() {
     <html data-theme="corporate" lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-        <script
-          defer
-          src="https://cdn.jsdelivr.net/npm/theme-change@2.0.2/index.js"
-          integrity="sha384-9l0HtvnB08o05/gpJ0/s/MH6b4qnQsdwaxyvtOJY/j8yiQWS1kAmsRQVMgKxcREb"
-          crossOrigin="anonymous"
-        ></script>
         <Meta />
         <link rel="canonical" href={canonical} />
         <script
@@ -397,13 +361,17 @@ export default function App() {
           <Navbar
             setShowTutorial={setShowTutorial}
             setShowModal={setShowModal}
-            showNavbarStats={showNavbarStats}
+            showStats={hasPuzzle}
             onSignIn={() => {
               markSignInSeen();
               setShowAccount(true);
             }}
             signedIn={!!accountState.account}
             signInDot={signInDot}
+          />
+          <TutorialModal
+            showTutorial={showTutorial}
+            setShowTutorial={setShowTutorial}
           />
           <SignInDialog
             open={showAccount && !accountState.account}

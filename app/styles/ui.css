@@ -1,3 +1,73 @@
+/* ---------- Buttons ---------- */
+
+/* The default rings use the button's own colour, too close to the page. */
+.btn-secondary:focus-visible,
+.input:focus {
+  outline-color: hsl(var(--bc));
+}
+
+/* daisyUI's disabled buttons all but disappear in the dark theme. */
+.btn[disabled] {
+  background: hsl(var(--bc) / 0.08);
+  color: hsl(var(--bc) / 0.45);
+}
+
+/* Keeps some of its colour while there is nothing to submit yet. */
+.btn-primary[disabled] {
+  background: hsl(var(--p) / 0.14);
+  color: hsl(var(--p) / 0.6);
+}
+
+.link:not(.text-error) {
+  color: hsl(var(--p));
+}
+
+.navbar .btn:focus-visible {
+  outline-color: currentColor;
+}
+
+/* Five icons and the name on the narrowest phones. */
+@media (max-width: 374px) {
+  .navbar .btn-circle {
+    width: 2.5rem;
+  }
+
+  .navbar-center .btn {
+    padding: 0;
+  }
+}
+
+/* ---------- Theme toggle (components/Navbar/Navbar.tsx) ---------- */
+
+/* Shows the theme you switch to. CSS rather than state, so it's right in the
+   first paint. */
+.cg-icon-sun,
+[data-theme='lichess-dark'] .cg-icon-moon {
+  display: none;
+}
+
+[data-theme='lichess-dark'] .cg-icon-sun {
+  display: block;
+}
+
+/* ---------- Archive (components/BoardThumbnail.tsx) ---------- */
+
+.cg-thumbnail {
+  width: 100%;
+  padding-bottom: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.cg-thumbnail cg-board {
+  pointer-events: none;
+}
+
+.cg-thumbnail piece {
+  will-change: auto;
+}
+
 /* ---------- Dialog (components/Dialog.tsx) ---------- */
 
 /* Bottom sheet on phones, centred card from 640px. */
@@ -48,18 +118,6 @@
     margin: auto;
     border-bottom: 1px solid hsl(var(--bc) / 0.1);
     border-radius: 1rem;
-  }
-
-  .cg-dialog-wide {
-    width: min(48rem, calc(100% - 2rem));
-  }
-
-  .cg-dialog-wide .cg-dialog-header {
-    padding: 1rem 1rem 0.5rem 1.5rem;
-  }
-
-  .cg-dialog-wide .cg-dialog-body {
-    padding: 0 1.5rem 1.5rem;
   }
 
   .cg-dialog[open] {
@@ -123,6 +181,17 @@ html:has(.cg-dialog[open]) {
   grid-area: header;
 }
 
+/* The event, in the board's brown: blue is for links and buttons, and the
+   other colours are tile feedback. */
+.cg-tag {
+  background: rgb(181 136 99 / 0.2);
+  color: #6f4a2c;
+}
+
+[data-theme='lichess-dark'] .cg-tag {
+  color: #e3c9a3;
+}
+
 .cg-game-board {
   grid-area: board;
   width: var(--board);
@@ -155,6 +224,11 @@ html:has(.cg-dialog[open]) {
   white-space: nowrap;
 }
 
+/* The row you're filling in stands out from the ones still to come. */
+.cg-row:not(.cg-row-current) .tile {
+  border-color: hsl(var(--bc) / 0.35);
+}
+
 .cg-row {
   display: flex;
   justify-content: center;
@@ -177,7 +251,7 @@ html:has(.cg-dialog[open]) {
 
 .cg-game-link {
   grid-area: link;
-  padding: 8px 0 16px;
+  text-align: center;
 }
 
 /* Phone landscape: board on the left, everything else beside it. */
@@ -211,8 +285,8 @@ html:has(.cg-dialog[open]) {
 @media (min-width: 900px) and (min-height: 501px) {
   .cg-game {
     --tile-gap: 6px;
-    --board: min(560px, calc(100vh - 236px), calc((100vw - 96px) / 2));
-    --board: min(560px, calc(100dvh - 236px), calc((100vw - 96px) / 2));
+    --board: min(560px, calc(100vh - 244px), calc((100vw - 96px) / 2));
+    --board: min(560px, calc(100dvh - 244px), calc((100vw - 96px) / 2));
     --tile-h: calc((var(--board) - 4 * var(--tile-gap)) / 5);
 
     grid-template-columns: var(--board) var(--board);
@@ -225,6 +299,18 @@ html:has(.cg-dialog[open]) {
     padding-top: 24px;
   }
 
+  /* Whole pixels per square, so the board is exactly as wide as the buttons. */
+  @supports (width: round(down, 9px, 8px)) {
+    .cg-game {
+      --board: round(down, min(560px, calc(100dvh - 244px), calc((100vw - 96px) / 2)), 8px);
+    }
+  }
+
+  /* The solution adds a sixth row; all of it still fits beside the board. */
+  .cg-game-failed {
+    --tile-h: calc((var(--board) - 4 * var(--tile-gap) - 8px) / 6);
+  }
+
   .cg-game-guesses {
     align-self: end;
   }
@@ -235,24 +321,21 @@ html:has(.cg-dialog[open]) {
     height: auto;
     overflow: visible;
     clip: auto;
-    font-size: 1.5rem;
-    line-height: 2rem;
-    margin-bottom: 4px;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 6px;
   }
 
   .cg-game-actions {
     position: static;
-    display: flex;
-    justify-content: center;
     padding: 0;
   }
 
-  /* Compact and right-aligned under the guesses, level with the buttons. */
+  /* Right-aligned under the guesses, level with the buttons. */
   .cg-game-link {
     align-self: center;
     justify-self: end;
-    width: min(100%, 22rem);
-    padding: 0;
+    margin-right: -1rem;
   }
 }
 

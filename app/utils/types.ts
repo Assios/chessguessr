@@ -63,17 +63,13 @@ export type GameState = {
 
 // Outlet context (defined in root.tsx, consumed everywhere)
 export type OutletContextType = {
-  showTutorial: boolean;
   showModal: boolean;
   setShowModal: (show: boolean) => void;
-  setShowTutorial: (show: boolean) => void;
   trackPageview: () => void;
   trackEvent: (
     eventName: string,
     options?: { props?: Record<string, string>; callback?: () => void }
   ) => void;
-  showNavbarStats: boolean;
-  setShowNavbarStats: (show: boolean) => void;
   accountState: AccountState;
   setAccount: (account: Account | null) => void;
   setShowAccount: (show: boolean) => void;

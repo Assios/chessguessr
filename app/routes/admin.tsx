@@ -1,10 +1,9 @@
 import { json } from '@remix-run/node';
 import type { HeadersFunction, LoaderFunction, MetaFunction } from '@remix-run/node';
-import { useLoaderData, useOutletContext } from '@remix-run/react';
-import { useEffect } from 'react';
+import { useLoaderData } from '@remix-run/react';
+import { useEffect, useRef } from 'react';
 import type { AdminData } from '~/server/admin.server';
 import { getAdminData, requireAdmin } from '~/server/admin.server';
-import type { OutletContextType } from '~/utils/types';
 
 export const meta: MetaFunction = () => ({
   title: 'Admin - Chessguessr',
@@ -67,8 +66,15 @@ const Player = ({ name, lichess }: { name: string; lichess: string | null }) =>
 
 const SignupChart = ({ days }: { days: AdminData['signupsByDay'] }) => {
   const max = Math.max(1, ...days.map((d) => d.count));
+  const scroller = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
+
   return (
-    <div className="flex h-40 items-end gap-1 overflow-x-auto rounded-lg bg-base-content/5 p-3">
+    <div ref={scroller} className="flex h-40 items-end gap-1 overflow-x-auto rounded-lg bg-base-content/5 p-3">
       {days.map((day) => (
         <div key={day.date} className="flex min-w-[2rem] flex-1 flex-col items-center gap-1">
           <span className="text-xs tabular-nums">{day.count}</span>
@@ -86,12 +92,7 @@ const SignupChart = ({ days }: { days: AdminData['signupsByDay'] }) => {
 
 export default function Admin() {
   const data = useLoaderData<AdminData>();
-  const { setShowNavbarStats } = useOutletContext<OutletContextType>();
   const { totals } = data;
-
-  useEffect(() => {
-    setShowNavbarStats(false);
-  }, [setShowNavbarStats]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">

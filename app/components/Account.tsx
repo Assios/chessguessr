@@ -55,7 +55,7 @@ export const SignInButtons = ({
           href={signInUrl(provider, returnTo)}
           onClick={(event) => onClick(event, provider)}
           className={`btn normal-case text-base sm:flex-1 ${
-            provider === 'lichess' ? 'btn-primary' : 'btn-outline'
+            provider === 'lichess' && surface !== 'result' ? 'btn-primary' : 'btn-secondary'
           }`}
         >
           {verb} with {PROVIDER_NAMES[provider]}
@@ -111,7 +111,7 @@ export const SignInDialog = ({
         trackEvent={trackEvent}
       />
       <p className="mt-4 text-sm opacity-70">
-        We only store your username and your results. See the{' '}
+        We store your name and results, not your email. See the{' '}
         <a className="link" href="/privacy">
           privacy policy
         </a>

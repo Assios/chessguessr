@@ -1,4 +1,5 @@
 import { Chessguessr } from "../../components/Chessguessr";
+import { Message } from "~/components/Message";
 import type {
   HeadersFunction,
   LoaderFunction,
@@ -6,10 +7,9 @@ import type {
 } from "@remix-run/node";
 import { json, redirect } from "@remix-run/node";
 import dayjs from "dayjs";
-import { useCatch, useLoaderData, useOutletContext } from "@remix-run/react";
+import { useLoaderData, useOutletContext } from "@remix-run/react";
 import { getGames } from "~/models/game.server";
 import { isAdmin } from "~/server/admin.server";
-import { useEffect } from "react";
 import type { CatchBoundaryComponent } from "@remix-run/react/routeModules";
 import type { OutletContextType } from "~/utils/types";
 
@@ -41,22 +41,11 @@ export const meta: MetaFunction = ({ data }) => {
   };
 };
 
-export const CatchBoundary: CatchBoundaryComponent = () => {
-  const caught = useCatch();
-
-  return (
-    <div className="mt-10 mb-20 content-center lg:mb-0">
-      <div className="flex flex-row justify-center">
-        <h1 className="text-center text-4xl mb-8 font-semibold">
-          {caught.status}
-        </h1>
-      </div>
-      <p className="max-w-prose m-auto text-center text-lg">
-        {caught.statusText}
-      </p>
-    </div>
-  );
-};
+export const CatchBoundary: CatchBoundaryComponent = () => (
+  <Message title="Puzzle not found">
+    There's no puzzle at this address, or it isn't out yet.
+  </Message>
+);
 
 export const headers: HeadersFunction = ({ loaderHeaders }) => {
   const headers: Record<string, string> = {};
@@ -111,17 +100,7 @@ export const loader: LoaderFunction = async ({ params, request }) => {
 export default function Index() {
   const { game } = useLoaderData();
 
-  const {
-    showModal,
-    setShowModal,
-    showTutorial,
-    setShowTutorial,
-    setShowNavbarStats,
-  } = useOutletContext<OutletContextType>();
-
-  useEffect(() => {
-    setShowNavbarStats(true);
-  });
+  const { showModal, setShowModal } = useOutletContext<OutletContextType>();
 
   return (
     <div className="mb-8">
@@ -151,8 +130,6 @@ export default function Index() {
         <Chessguessr
           showModal={showModal}
           setShowModal={setShowModal}
-          showTutorial={showTutorial}
-          setShowTutorial={setShowTutorial}
           game={game}
           shouldUpdateStats={false}
         />
