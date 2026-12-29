@@ -12,6 +12,20 @@
   color: hsl(var(--bc) / 0.45);
 }
 
+/* Keeps some of its colour while there is nothing to submit yet. */
+.btn-primary[disabled] {
+  background: hsl(var(--p) / 0.14);
+  color: hsl(var(--p) / 0.6);
+}
+
+.link {
+  color: hsl(var(--p));
+}
+
+.navbar .btn:focus-visible {
+  outline-color: currentColor;
+}
+
 /* Five icons and the name on the narrowest phones. */
 @media (max-width: 374px) {
   .navbar .btn-circle {
@@ -167,6 +181,14 @@ html:has(.cg-dialog[open]) {
   grid-area: header;
 }
 
+/* The colour to move, beside "White to play". */
+.cg-side {
+  width: 0.75em;
+  height: 0.75em;
+  border: 1px solid #787c7e;
+  border-radius: 50%;
+}
+
 .cg-game-board {
   grid-area: board;
   width: var(--board);
@@ -197,6 +219,11 @@ html:has(.cg-dialog[open]) {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* The row you're filling in stands out from the ones still to come. */
+.cg-row:not(.cg-row-current) .tile {
+  border-color: hsl(var(--bc) / 0.25);
 }
 
 .cg-row {
@@ -269,9 +296,16 @@ html:has(.cg-dialog[open]) {
     padding-top: 24px;
   }
 
+  /* Whole pixels per square, so the board is exactly as wide as the buttons. */
+  @supports (width: round(down, 9px, 8px)) {
+    .cg-game {
+      --board: round(down, min(560px, calc(100dvh - 236px), calc((100vw - 96px) / 2)), 8px);
+    }
+  }
+
   /* The solution adds a sixth row; all of it still fits beside the board. */
   .cg-game-failed {
-    --tile-h: calc((var(--board) - 4 * var(--tile-gap)) / 6);
+    --tile-h: calc((var(--board) - 4 * var(--tile-gap) - 8px) / 6);
   }
 
   .cg-game-guesses {
@@ -284,26 +318,21 @@ html:has(.cg-dialog[open]) {
     height: auto;
     overflow: visible;
     clip: auto;
-    font-size: 1.5rem;
-    line-height: 2rem;
-    margin-bottom: 4px;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-bottom: 6px;
   }
 
   .cg-game-actions {
     position: static;
-    display: flex;
-    justify-content: center;
     padding: 0;
-  }
-
-  .cg-game-actions .btn {
-    min-width: 9rem;
   }
 
   /* Right-aligned under the guesses, level with the buttons. */
   .cg-game-link {
     align-self: center;
     justify-self: end;
+    margin-right: -1rem;
   }
 }
 

@@ -13,23 +13,24 @@ module.exports = {
   content: ["./app/**/*.{ts,tsx,jsx,js}"],
   plugins: [require("daisyui")],
   daisyui: {
-    // The theme names are stored in players' browsers. The colours are neutral
-    // on purpose: the board and the tiles carry the colour. `accent` is only
-    // used for chess titles.
+    // The theme names are stored in players' browsers. The light theme's
+    // blue is darker than the blue tile (#4B6BFC), so the two don't get mixed
+    // up. `neutral` is the navbar, `accent` is only used for chess titles.
     themes: [
       {
         corporate: {
           "color-scheme": "light",
-          primary: "#24211E",
+          primary: "#2F4DC4",
           "primary-content": "#FFFFFF",
-          secondary: "#EBE8E3",
-          "secondary-content": "#24211E",
+          secondary: "#E9ECF4",
+          "secondary-content": "#1F2328",
           accent: "#B45309",
-          neutral: "#24211E",
+          neutral: "#2F4DC4",
+          "neutral-content": "#FFFFFF",
           "base-100": "#FFFFFF",
-          "base-200": "#F7F6F3",
-          "base-300": "#EBE8E3",
-          "base-content": "#24211E",
+          "base-200": "#F5F7FB",
+          "base-300": "#E9ECF4",
+          "base-content": "#1F2328",
           info: "#4B6BFC",
           success: "#0B7A55",
           warning: "#FBBF23",
@@ -45,7 +46,8 @@ module.exports = {
           secondary: "#393632",
           "secondary-content": "#EEEAE4",
           accent: "#FCD34D",
-          neutral: "#2E2C29",
+          neutral: "#242220",
+          "neutral-content": "#EEEAE4",
           "base-100": "#161512",
           "base-200": "#242220",
           "base-300": "#393632",

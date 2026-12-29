@@ -109,7 +109,11 @@ const GameCard = ({
     >
       <BoardThumbnail fen={game.fen} />
       <div className="mt-2 flex items-baseline justify-between gap-2 text-sm">
-        <span className="opacity-70">
+        <span
+          className={
+            game.date === today ? "font-semibold text-primary" : "opacity-70"
+          }
+        >
           {game.date === today
             ? "Today"
             : game.date > today
@@ -184,7 +188,7 @@ export default function Archive() {
   const isFiltering = search.trim().length > 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="mx-auto max-w-[74rem] px-4 py-8">
       <h1 className="text-2xl font-bold">Chessguessr archive</h1>
       <p className="mt-1">
         Play any past puzzle. Only{" "}

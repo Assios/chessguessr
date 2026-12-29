@@ -17,9 +17,10 @@ contracts.
 - TypeScript (`strict`), path alias `~/*` → `app/*`.
 - Tailwind 3 + daisyUI 2. Themes: `corporate` (light, default) and
   `lichess-dark`, both defined in `tailwind.config.js` and toggled in
-  `Navbar.tsx`. The interface is neutral so that only the board and the tiles
-  carry colour: `btn-primary` for the one main action, `btn-secondary` for the
-  rest, `bg-base-200` for the navbar and footer, `accent` for chess titles.
+  `Navbar.tsx`. Light has a blue navbar and main button, dark is neutral:
+  `btn-primary` for the one main action, `btn-secondary` for the rest,
+  `bg-neutral` for the navbar, `bg-base-200` for the footer, `accent` for chess
+  titles.
 - `chessground` 8 for the board, `chess.js` 0.12 for move legality/SAN.
   `chess.js` is declared as `any` in `app/declarations.d.ts`; the minimal types
   used are in `app/utils/types.ts`.

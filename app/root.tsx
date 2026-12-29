@@ -123,6 +123,11 @@ const ErrorDocument = ({ title, children }: { title: string; children: ReactNode
       <Links />
     </head>
     <body>
+      <div className="navbar min-h-[3.25rem] justify-center bg-neutral py-0 text-neutral-content sm:min-h-[4rem]">
+        <a className="btn btn-ghost px-2 text-base font-bold sm:text-lg md:text-xl" href="/">
+          Chessguessr
+        </a>
+      </div>
       <Message title={title}>
         {children}
       </Message>

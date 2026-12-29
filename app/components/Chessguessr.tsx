@@ -123,7 +123,7 @@ export const Chessguessr = ({
         }`}
       >
         <header className="cg-game-header">
-          <h1 className="text-sm sm:text-lg lg:text-2xl font-semibold text-center leading-snug">
+          <h1 className="text-sm sm:text-lg lg:text-2xl font-semibold leading-snug">
             {wTitle && (
               <span className="text-accent">{wTitle} </span>
             )}
@@ -136,7 +136,13 @@ export const Chessguessr = ({
           </h1>
           <div className="flex justify-between items-center gap-2 mt-1">
             {!isOver || !shouldUpdateStats ? (
-              <p className="shrink-0 text-sm sm:text-lg font-semibold">
+              <p className="flex shrink-0 items-center gap-1.5 text-sm font-semibold sm:gap-2 sm:text-lg">
+                <span
+                  className={`cg-side ${
+                    colorToPlay === 'b' ? 'bg-black' : 'bg-white'
+                  }`}
+                  aria-hidden="true"
+                />
                 {colorToPlay === 'b' ? 'Black' : 'White'} to play
               </p>
             ) : (
@@ -152,7 +158,7 @@ export const Chessguessr = ({
               </p>
             )}
             <p
-              className="min-w-0 break-words text-right text-sm opacity-70"
+              className="min-w-0 break-words rounded-md bg-primary/10 px-2 py-0.5 text-right text-xs font-medium text-primary sm:text-sm"
               title="Event or website where the game was played"
             >
               {variant && `${variant} · `}
@@ -202,7 +208,7 @@ export const Chessguessr = ({
           <Grid
             currentGuess={currentGuess}
             guesses={guesses}
-            turn={turn}
+            turn={isOver ? -1 : turn}
             insufficientMoves={insufficientMoves}
           />
         </div>
@@ -244,11 +250,26 @@ export const Chessguessr = ({
         <div className="cg-game-link">
           <button
             type="button"
-            className="btn btn-ghost font-normal"
+            className="btn btn-ghost gap-2 font-normal"
             onClick={async () => {
               if (!(await copy(gameLink))) toast(gameLink, { duration: 8000 });
             }}
           >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="2"
+              stroke="currentColor"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"
+              />
+            </svg>
             <span aria-live="polite">
               {linkValue ? 'Link copied' : 'Copy puzzle link'}
             </span>
