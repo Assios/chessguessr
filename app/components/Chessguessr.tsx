@@ -123,30 +123,26 @@ export const Chessguessr = ({
         }`}
       >
         <header className="cg-game-header">
-          <h1 className="text-sm sm:text-lg lg:text-2xl font-semibold leading-snug">
+          <h1 className="text-sm font-semibold leading-snug sm:text-lg lg:text-xl">
             {wTitle && (
               <span className="text-accent">{wTitle} </span>
             )}
-            {white} {wRating && `(${wRating})`}
+            {white}
+            {wRating && ` (${wRating})`}
             <span className="mx-1">–</span>
             {bTitle && (
               <span className="text-accent">{bTitle} </span>
             )}
-            {black} {bRating && `(${bRating})`}
+            {black}
+            {bRating && ` (${bRating})`}
           </h1>
           <div className="flex justify-between items-center gap-2 mt-1">
             {!isOver || !shouldUpdateStats ? (
-              <p className="flex shrink-0 items-center gap-1.5 text-sm font-semibold sm:gap-2 sm:text-lg">
-                <span
-                  className={`cg-side ${
-                    colorToPlay === 'b' ? 'bg-black' : 'bg-white'
-                  }`}
-                  aria-hidden="true"
-                />
+              <p className="shrink-0 text-sm font-semibold sm:text-base">
                 {colorToPlay === 'b' ? 'Black' : 'White'} to play
               </p>
             ) : (
-              <p className="shrink-0 text-sm sm:text-lg font-semibold">
+              <p className="shrink-0 text-sm font-semibold sm:text-base">
                 New game in{' '}
                 <span className="tabular-nums">
                   <Countdown
@@ -158,7 +154,7 @@ export const Chessguessr = ({
               </p>
             )}
             <p
-              className="min-w-0 break-words rounded-md bg-primary/10 px-2 py-0.5 text-right text-xs font-medium text-primary sm:text-sm"
+              className="cg-tag min-w-0 break-words rounded-md px-2 py-0.5 text-right text-xs font-medium sm:text-sm"
               title="Event or website where the game was played"
             >
               {variant && `${variant} · `}

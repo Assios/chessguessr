@@ -2,7 +2,7 @@ import { Link } from '@remix-run/react';
 
 export const Footer = () => {
   return (
-    <footer className="footer px-3 py-4 border-t border-base-content/10 bg-base-200 text-base-content">
+    <footer className="footer p-4 border-t border-base-content/10 bg-base-200 text-base-content">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
         {/* Left: Privacy + Credit + Support */}
         <div className="flex items-center gap-1 sm:gap-2 text-xs">
